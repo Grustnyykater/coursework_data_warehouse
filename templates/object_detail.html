@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ document.name }}</h1>
+<div class="card">
+  <p>Категория: {{ document.category }}. Владелец: {{ document.owner }}. Статус: {{ document.status }}.</p>
+  <p>Объём: {{ document.size }} байт. Тип: {{ document.media_type }}.</p>
+  <p>Создан: {{ document.created_at }}. Изменён: {{ document.modified_at }}. Обращение: {{ document.last_access }}.</p>
+  <p>SHA-256: {{ document.sha256 }}</p>
+  <p>MD5: {{ document.md5 }}</p>
+</div>
+{% if current_user.role in ("owner", "steward", "admin") and document.status == "active" %}
+<div class="card">
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="action" value="save">
+    <p><label>Категория<input name="category" value="{{ document.category }}"></label></p>
+    <p><label>Владелец<input name="owner" value="{{ document.owner }}"></label></p>
+    <p><label>Дата последнего обращения<input name="last_access" placeholder="2026-01-01"></label></p>
+    <button type="submit">Сохранить</button>
+  </form>
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="action" value="request_delete">
+    <button type="submit">Запросить удаление</button>
+  </form>
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="action" value="request_archive">
+    <button type="submit">Запросить архив</button>
+  </form>
+</div>
+{% endif %}
+<div class="card">
+  <form class="inline" method="get">
+    <label>Поиск по строкам<input name="q" value="{{ request.args.get('q', '') }}"></label>
+    <label>Столбец сортировки<input name="column" value="{{ request.args.get('column', '') }}"></label>
+    <button type="submit">Найти</button>
+  </form>
+  <p class="muted">{{ preview.note }}</p>
+  {% if preview.headers %}
+  <table>
+    <tr>{% for header in preview.headers %}<th>{{ header }}</th>{% endfor %}</tr>
+    {% for row in preview.rows %}
+      <tr>{% for header in preview.headers %}<td>{{ row[header] }}</td>{% endfor %}</tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+</div>
+{% endblock %}

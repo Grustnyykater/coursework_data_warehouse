@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Каталог объектов</h1>
+{% if current_user.role in ("owner", "steward", "admin") %}
+<div class="card">
+  <form class="inline" method="post" enctype="multipart/form-data">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label>Название<input name="name"></label>
+    <label>Категория<input name="category" placeholder="клиенты"></label>
+    <label>Файл<input type="file" name="file" required></label>
+    <button type="submit">Добавить</button>
+  </form>
+</div>
+{% endif %}
+<form class="inline" method="get">
+  <label>Поиск<input name="q" value="{{ query }}"></label>
+  <label>Сортировка
+    <select name="sort">
+      <option value="name" {% if sort == "name" %}selected{% endif %}>по имени</option>
+      <option value="size" {% if sort == "size" %}selected{% endif %}>по объёму</option>
+      <option value="access" {% if sort == "access" %}selected{% endif %}>по дате обращения</option>
+      <option value="toxicity" {% if sort == "toxicity" %}selected{% endif %}>по токсичности</option>
+    </select>
+  </label>
+  <button type="submit">Показать</button>
+</form>
+<table>
+  <tr><th>Имя</th><th>Категория</th><th>Владелец</th><th>Объём</th><th>Обращение</th><th>SHA-256</th><th>Статус</th></tr>
+  {% for row in rows %}
+  <tr>
+    <td><a href="{{ url_for('object_detail', object_id=row.id) }}">{{ row.name }}</a></td>
+    <td>{{ row.category }}</td>
+    <td>{{ row.owner }}</td>
+    <td>{{ row.size }}</td>
+    <td>{{ row.last_access }}</td>
+    <td>{{ row.sha256[:12] }}…</td>
+    <td>{{ row.status }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="7">Ничего не найдено.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

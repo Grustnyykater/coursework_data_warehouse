@@ -1,0 +1,4643 @@
+{
+  "as_of": "2026-10-31",
+  "volumes": {
+    "clients": 256,
+    "policies": 343,
+    "claims": 125,
+    "payments": 345
+  },
+  "dqi": 0.969228075128639,
+  "dqi_volume": 0.9743241678901474,
+  "data_sufficient": true,
+  "empty_tables": [],
+  "grade": "высокий",
+  "dqi_target": 0.9,
+  "critical_score": 0.95,
+  "critical_weight": 2.0,
+  "release_allowed": false,
+  "dimensions": [
+    {
+      "code": "completeness",
+      "title": "Полнота",
+      "weight": 0.18,
+      "score": 0.9962871287128713,
+      "score_volume": 0.9946086261980831,
+      "checked": 10016,
+      "failed": 54,
+      "rules": 37
+    },
+    {
+      "code": "validity",
+      "title": "Достоверность",
+      "weight": 0.18,
+      "score": 0.9772104154866748,
+      "score_volume": 0.9792860290877038,
+      "checked": 4538,
+      "failed": 94,
+      "rules": 17
+    },
+    {
+      "code": "uniqueness",
+      "title": "Уникальность",
+      "weight": 0.14,
+      "score": 0.9860033353403473,
+      "score_volume": 0.9844192634560907,
+      "checked": 1412,
+      "failed": 22,
+      "rules": 5
+    },
+    {
+      "code": "consistency",
+      "title": "Согласованность",
+      "weight": 0.22,
+      "score": 0.9262638578424531,
+      "score_volume": 0.9466019417475728,
+      "checked": 2884,
+      "failed": 154,
+      "rules": 14
+    },
+    {
+      "code": "accuracy",
+      "title": "Точность",
+      "weight": 0.16,
+      "score": 0.9910597761371756,
+      "score_volume": 0.987985212569316,
+      "checked": 1082,
+      "failed": 13,
+      "rules": 4
+    },
+    {
+      "code": "timeliness",
+      "title": "Своевременность",
+      "weight": 0.12,
+      "score": 0.9467536443148689,
+      "score_volume": 0.957286432160804,
+      "checked": 1194,
+      "failed": 51,
+      "rules": 5
+    }
+  ],
+  "tables": [
+    {
+      "table": "clients",
+      "title": "Клиенты",
+      "rows": 256,
+      "score": 0.9781419349534721,
+      "failed": 130
+    },
+    {
+      "table": "policies",
+      "title": "Договоры",
+      "rows": 343,
+      "score": 0.9730884722542539,
+      "failed": 155
+    },
+    {
+      "table": "claims",
+      "title": "Убытки",
+      "rows": 125,
+      "score": 0.9655277766522145,
+      "failed": 71
+    },
+    {
+      "table": "payments",
+      "title": "Платежи",
+      "rows": 345,
+      "score": 0.9926409144210298,
+      "failed": 32
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "C-clients-client_id",
+      "title": "Заполненность поля «идентификатор клиента» клиента",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "clients",
+      "weight": 2.0,
+      "checked": 256,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "C-clients-full_name",
+      "title": "Заполненность поля «ФИО» клиента",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "clients",
+      "weight": 1.0,
+      "checked": 256,
+      "failed": 18,
+      "score": 0.9296875,
+      "failed_keys": [
+        "C000001",
+        "C000002",
+        "C000003",
+        "C000004",
+        "C000005",
+        "C000006",
+        "C000007",
+        "C000008",
+        "C000009",
+        "C000010",
+        "C000011",
+        "C000012",
+        "C000013",
+        "C000014",
+        "C000015",
+        "C000016",
+        "C000017",
+        "C000018"
+      ],
+      "failed_rows": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "examples": [
+        {
+          "key": "C000001",
+          "row": 2,
+          "detail": "Заполненность поля «ФИО» клиента"
+        },
+        {
+          "key": "C000002",
+          "row": 3,
+          "detail": "Заполненность поля «ФИО» клиента"
+        },
+        {
+          "key": "C000003",
+          "row": 4,
+          "detail": "Заполненность поля «ФИО» клиента"
+        },
+        {
+          "key": "C000004",
+          "row": 5,
+          "detail": "Заполненность поля «ФИО» клиента"
+        },
+        {
+          "key": "C000005",
+          "row": 6,
+          "detail": "Заполненность поля «ФИО» клиента"
+        }
+      ]
+    },
+    {
+      "rule_id": "C-clients-birth_date",
+      "title": "Заполненность поля «дата рождения» клиента",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "clients",
+      "weight": 2.0,
+      "checked": 256,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "C-clients-gender",
+      "title": "Заполненность поля «пол» клиента",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "clients",
+      "weight": 1.0,
+      "checked": 256,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "C-clients-phone",
+      "title": "Заполненность поля «телефон» клиента",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "clients",
+      "weight": 1.0,
+      "checked": 256,
+      "failed": 24,
+      "score": 0.90625,
+      "failed_keys": [
+        "C000019",
+        "C000020",
+        "C000021",
+        "C000022",
+        "C000023",
+        "C000024",
+        "C000025",
+        "C000026",
+        "C000027",
+        "C000028",
+        "C000029",
+        "C000030",
+        "C000031",
+        "C000032",
+        "C000033",
+        "C000034",
+        "C000035",
+        "C000036",
+        "C000037",
+        "C000038",
+        "C000039",
+        "C000040",
+        "C000041",
+        "C000042"
+      ],
+      "failed_rows": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43
+      ],
+      "examples": [
+        {
+          "key": "C000019",
+          "row": 20,
+          "detail": "Заполненность поля «телефон» клиента"
+        },
+        {
+          "key": "C000020",
+          "row": 21,
+          "detail": "Заполненность поля «телефон» клиента"
+        },
+        {
+          "key": "C000021",
+          "row": 22,
+          "detail": "Заполненность поля «телефон» клиента"
+        },
+        {
+          "key": "C000022",
+          "row": 23,
+          "detail": "Заполненность поля «телефон» клиента"
+        },
+        {
+          "key": "C000023",
+          "row": 24,
+          "detail": "Заполненность поля «телефон» клиента"
+        }
+      ]
+    },
+    {
+      "rule_id": "C-clients-email",
+      "title": "Заполненность поля «электронная почта» клиента",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "clients",
+      "weight": 0.5,
+      "checked": 256,
+      "failed": 12,
+      "score": 0.953125,
+      "failed_keys": [
+        "C000043",
+        "C000044",
+        "C000045",
+        "C000046",
+        "C000047",
+        "C000048",
+        "C000049",
+        "C000050",
+        "C000051",
+        "C000052",
+        "C000053",
+        "C000054"
+      ],
+      "failed_rows": [
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55
+      ],
+      "examples": [
+        {
+          "key": "C000043",
+          "row": 44,
+          "detail": "Заполненность поля «электронная почта» клиента"
+        },
+        {
+          "key": "C000044",
+          "row": 45,
+          "detail": "Заполненность поля «электронная почта» клиента"
+        },
+        {
+          "key": "C000045",
+          "row": 46,
+          "detail": "Заполненность поля «электронная почта» клиента"
+        },
+        {
+          "key": "C000046",
+          "row": 47,
+          "detail": "Заполненность поля «электронная почта» клиента"
+        },
+        {
+          "key": "C000047",
+          "row": 48,
+          "detail": "Заполненность поля «электронная почта» клиента"
+        }
+      ]
+    },
+    {
+      "rule_id": "C-clients-passport",
+      "title": "Заполненность поля «паспорт» клиента",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "clients",
+      "weight": 2.0,
+      "checked": 256,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "C-clients-inn",
+      "title": "Заполненность поля «ИНН» клиента",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "clients",
+      "weight": 2.0,
+      "checked": 256,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "C-clients-snils",
+      "title": "Заполненность поля «СНИЛС» клиента",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "clients",
+      "weight": 1.0,
+      "checked": 256,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "C-clients-address",
+      "title": "Заполненность поля «адрес» клиента",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "clients",
+      "weight": 1.0,
+      "checked": 256,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "C-clients-updated_at",
+      "title": "Заполненность поля «дата обновления записи» клиента",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "clients",
+      "weight": 1.0,
+      "checked": 256,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "U-clients-client_id",
+      "title": "Уникальность идентификатора клиента",
+      "dimension": "uniqueness",
+      "dimension_title": "Уникальность",
+      "table": "clients",
+      "weight": 2.0,
+      "checked": 256,
+      "failed": 6,
+      "score": 0.9765625,
+      "failed_keys": [
+        "C000101",
+        "C000102",
+        "C000103",
+        "C000104",
+        "C000105",
+        "C000106"
+      ],
+      "failed_rows": [
+        252,
+        253,
+        254,
+        255,
+        256,
+        257
+      ],
+      "examples": [
+        {
+          "key": "C000101",
+          "row": 252,
+          "detail": "повтор значения C000101"
+        },
+        {
+          "key": "C000102",
+          "row": 253,
+          "detail": "повтор значения C000102"
+        },
+        {
+          "key": "C000103",
+          "row": 254,
+          "detail": "повтор значения C000103"
+        },
+        {
+          "key": "C000104",
+          "row": 255,
+          "detail": "повтор значения C000104"
+        },
+        {
+          "key": "C000105",
+          "row": 256,
+          "detail": "повтор значения C000105"
+        }
+      ]
+    },
+    {
+      "rule_id": "V-clients-phone",
+      "title": "Формат телефона клиента (+7 и 10 цифр)",
+      "dimension": "validity",
+      "dimension_title": "Достоверность",
+      "table": "clients",
+      "weight": 1.0,
+      "checked": 232,
+      "failed": 12,
+      "score": 0.9482758620689655,
+      "failed_keys": [
+        "C000055",
+        "C000056",
+        "C000057",
+        "C000058",
+        "C000059",
+        "C000060",
+        "C000061",
+        "C000062",
+        "C000063",
+        "C000064",
+        "C000065",
+        "C000066"
+      ],
+      "failed_rows": [
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67
+      ],
+      "examples": [
+        {
+          "key": "C000055",
+          "row": 56,
+          "detail": "Формат телефона клиента (+7 и 10 цифр)"
+        },
+        {
+          "key": "C000056",
+          "row": 57,
+          "detail": "Формат телефона клиента (+7 и 10 цифр)"
+        },
+        {
+          "key": "C000057",
+          "row": 58,
+          "detail": "Формат телефона клиента (+7 и 10 цифр)"
+        },
+        {
+          "key": "C000058",
+          "row": 59,
+          "detail": "Формат телефона клиента (+7 и 10 цифр)"
+        },
+        {
+          "key": "C000059",
+          "row": 60,
+          "detail": "Формат телефона клиента (+7 и 10 цифр)"
+        }
+      ]
+    },
+    {
+      "rule_id": "V-clients-email",
+      "title": "Формат адреса электронной почты",
+      "dimension": "validity",
+      "dimension_title": "Достоверность",
+      "table": "clients",
+      "weight": 0.5,
+      "checked": 244,
+      "failed": 10,
+      "score": 0.9590163934426229,
+      "failed_keys": [
+        "C000067",
+        "C000068",
+        "C000069",
+        "C000070",
+        "C000071",
+        "C000072",
+        "C000073",
+        "C000074",
+        "C000075",
+        "C000076"
+      ],
+      "failed_rows": [
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77
+      ],
+      "examples": [
+        {
+          "key": "C000067",
+          "row": 68,
+          "detail": "Формат адреса электронной почты"
+        },
+        {
+          "key": "C000068",
+          "row": 69,
+          "detail": "Формат адреса электронной почты"
+        },
+        {
+          "key": "C000069",
+          "row": 70,
+          "detail": "Формат адреса электронной почты"
+        },
+        {
+          "key": "C000070",
+          "row": 71,
+          "detail": "Формат адреса электронной почты"
+        },
+        {
+          "key": "C000071",
+          "row": 72,
+          "detail": "Формат адреса электронной почты"
+        }
+      ]
+    },
+    {
+      "rule_id": "V-clients-passport",
+      "title": "Формат паспорта (серия и номер)",
+      "dimension": "validity",
+      "dimension_title": "Достоверность",
+      "table": "clients",
+      "weight": 2.0,
+      "checked": 256,
+      "failed": 4,
+      "score": 0.984375,
+      "failed_keys": [
+        "C000077",
+        "C000078",
+        "C000079",
+        "C000080"
+      ],
+      "failed_rows": [
+        78,
+        79,
+        80,
+        81
+      ],
+      "examples": [
+        {
+          "key": "C000077",
+          "row": 78,
+          "detail": "Формат паспорта (серия и номер)"
+        },
+        {
+          "key": "C000078",
+          "row": 79,
+          "detail": "Формат паспорта (серия и номер)"
+        },
+        {
+          "key": "C000079",
+          "row": 80,
+          "detail": "Формат паспорта (серия и номер)"
+        },
+        {
+          "key": "C000080",
+          "row": 81,
+          "detail": "Формат паспорта (серия и номер)"
+        }
+      ]
+    },
+    {
+      "rule_id": "V-clients-inn",
+      "title": "Контрольное число ИНН",
+      "dimension": "validity",
+      "dimension_title": "Достоверность",
+      "table": "clients",
+      "weight": 2.0,
+      "checked": 256,
+      "failed": 15,
+      "score": 0.94140625,
+      "failed_keys": [
+        "C000055",
+        "C000056",
+        "C000057",
+        "C000058",
+        "C000059",
+        "C000060",
+        "C000061",
+        "C000062",
+        "C000063",
+        "C000064",
+        "C000065",
+        "C000066",
+        "C000067",
+        "C000068",
+        "C000069"
+      ],
+      "failed_rows": [
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70
+      ],
+      "examples": [
+        {
+          "key": "C000055",
+          "row": 56,
+          "detail": "Контрольное число ИНН"
+        },
+        {
+          "key": "C000056",
+          "row": 57,
+          "detail": "Контрольное число ИНН"
+        },
+        {
+          "key": "C000057",
+          "row": 58,
+          "detail": "Контрольное число ИНН"
+        },
+        {
+          "key": "C000058",
+          "row": 59,
+          "detail": "Контрольное число ИНН"
+        },
+        {
+          "key": "C000059",
+          "row": 60,
+          "detail": "Контрольное число ИНН"
+        }
+      ]
+    },
+    {
+      "rule_id": "V-clients-snils",
+      "title": "Контрольное число СНИЛС",
+      "dimension": "validity",
+      "dimension_title": "Достоверность",
+      "table": "clients",
+      "weight": 1.0,
+      "checked": 256,
+      "failed": 10,
+      "score": 0.9609375,
+      "failed_keys": [
+        "C000043",
+        "C000044",
+        "C000045",
+        "C000046",
+        "C000047",
+        "C000048",
+        "C000049",
+        "C000050",
+        "C000051",
+        "C000052"
+      ],
+      "failed_rows": [
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53
+      ],
+      "examples": [
+        {
+          "key": "C000043",
+          "row": 44,
+          "detail": "Контрольное число СНИЛС"
+        },
+        {
+          "key": "C000044",
+          "row": 45,
+          "detail": "Контрольное число СНИЛС"
+        },
+        {
+          "key": "C000045",
+          "row": 46,
+          "detail": "Контрольное число СНИЛС"
+        },
+        {
+          "key": "C000046",
+          "row": 47,
+          "detail": "Контрольное число СНИЛС"
+        },
+        {
+          "key": "C000047",
+          "row": 48,
+          "detail": "Контрольное число СНИЛС"
+        }
+      ]
+    },
+    {
+      "rule_id": "V-clients-birth",
+      "title": "Возраст клиента от 18 до 100 лет на дату среза",
+      "dimension": "validity",
+      "dimension_title": "Достоверность",
+      "table": "clients",
+      "weight": 1.0,
+      "checked": 256,
+      "failed": 3,
+      "score": 0.98828125,
+      "failed_keys": [
+        "C000081",
+        "C000082",
+        "C000083"
+      ],
+      "failed_rows": [
+        82,
+        83,
+        84
+      ],
+      "examples": [
+        {
+          "key": "C000081",
+          "row": 82,
+          "detail": "Возраст клиента от 18 до 100 лет на дату среза"
+        },
+        {
+          "key": "C000082",
+          "row": 83,
+          "detail": "Возраст клиента от 18 до 100 лет на дату среза"
+        },
+        {
+          "key": "C000083",
+          "row": 84,
+          "detail": "Возраст клиента от 18 до 100 лет на дату среза"
+        }
+      ]
+    },
+    {
+      "rule_id": "V-clients-gender",
+      "title": "Пол клиента входит в справочник",
+      "dimension": "validity",
+      "dimension_title": "Достоверность",
+      "table": "clients",
+      "weight": 1.0,
+      "checked": 256,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "T-clients-freshness",
+      "title": "Карточка клиента обновлялась не ранее 365 суток до среза",
+      "dimension": "timeliness",
+      "dimension_title": "Своевременность",
+      "table": "clients",
+      "weight": 1.0,
+      "checked": 256,
+      "failed": 16,
+      "score": 0.9375,
+      "failed_keys": [
+        "C000021",
+        "C000022",
+        "C000023",
+        "C000024",
+        "C000025",
+        "C000026",
+        "C000027",
+        "C000028",
+        "C000029",
+        "C000030",
+        "C000031",
+        "C000032",
+        "C000033",
+        "C000034",
+        "C000035",
+        "C000036"
+      ],
+      "failed_rows": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "examples": [
+        {
+          "key": "C000021",
+          "row": 22,
+          "detail": "Карточка клиента обновлялась не ранее 365 суток до среза"
+        },
+        {
+          "key": "C000022",
+          "row": 23,
+          "detail": "Карточка клиента обновлялась не ранее 365 суток до среза"
+        },
+        {
+          "key": "C000023",
+          "row": 24,
+          "detail": "Карточка клиента обновлялась не ранее 365 суток до среза"
+        },
+        {
+          "key": "C000024",
+          "row": 25,
+          "detail": "Карточка клиента обновлялась не ранее 365 суток до среза"
+        },
+        {
+          "key": "C000025",
+          "row": 26,
+          "detail": "Карточка клиента обновлялась не ранее 365 суток до среза"
+        }
+      ]
+    },
+    {
+      "rule_id": "C-policies-policy_id",
+      "title": "Заполненность поля «идентификатор договора» договора",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "policies",
+      "weight": 2.0,
+      "checked": 343,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "C-policies-policy_number",
+      "title": "Заполненность поля «номер договора» договора",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "policies",
+      "weight": 2.0,
+      "checked": 343,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "C-policies-client_id",
+      "title": "Заполненность поля «ссылка на клиента» договора",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "policies",
+      "weight": 2.0,
+      "checked": 343,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "C-policies-product",
+      "title": "Заполненность поля «продукт» договора",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "policies",
+      "weight": 1.0,
+      "checked": 343,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "C-policies-status",
+      "title": "Заполненность поля «статус» договора",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "policies",
+      "weight": 1.0,
+      "checked": 343,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "C-policies-start_date",
+      "title": "Заполненность поля «дата начала» договора",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "policies",
+      "weight": 1.0,
+      "checked": 343,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "C-policies-end_date",
+      "title": "Заполненность поля «дата окончания» договора",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "policies",
+      "weight": 1.0,
+      "checked": 343,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "C-policies-issue_date",
+      "title": "Заполненность поля «дата выпуска» договора",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "policies",
+      "weight": 1.0,
+      "checked": 343,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "C-policies-premium",
+      "title": "Заполненность поля «премия» договора",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "policies",
+      "weight": 2.0,
+      "checked": 343,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "C-policies-sum_insured",
+      "title": "Заполненность поля «страховая сумма» договора",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "policies",
+      "weight": 1.0,
+      "checked": 343,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "C-policies-loaded_at",
+      "title": "Заполненность поля «дата загрузки» договора",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "policies",
+      "weight": 1.0,
+      "checked": 343,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "U-policies-policy_id",
+      "title": "Уникальность идентификатора договора",
+      "dimension": "uniqueness",
+      "dimension_title": "Уникальность",
+      "table": "policies",
+      "weight": 2.0,
+      "checked": 343,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "U-policies-policy_number",
+      "title": "Уникальность номера договора",
+      "dimension": "uniqueness",
+      "dimension_title": "Уникальность",
+      "table": "policies",
+      "weight": 2.0,
+      "checked": 343,
+      "failed": 10,
+      "score": 0.9708454810495627,
+      "failed_keys": [
+        "P000090",
+        "P000091",
+        "P000092",
+        "P000093",
+        "P000094",
+        "P000095",
+        "P000096",
+        "P000097",
+        "P000098",
+        "P000099"
+      ],
+      "failed_rows": [
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100
+      ],
+      "examples": [
+        {
+          "key": "P000090",
+          "row": 91,
+          "detail": "повтор значения LIFE-2025-000099"
+        },
+        {
+          "key": "P000091",
+          "row": 92,
+          "detail": "повтор значения LIFE-2025-000099"
+        },
+        {
+          "key": "P000092",
+          "row": 93,
+          "detail": "повтор значения LIFE-2025-000099"
+        },
+        {
+          "key": "P000093",
+          "row": 94,
+          "detail": "повтор значения LIFE-2025-000099"
+        },
+        {
+          "key": "P000094",
+          "row": 95,
+          "detail": "повтор значения LIFE-2025-000099"
+        }
+      ]
+    },
+    {
+      "rule_id": "V-policies-product",
+      "title": "Код продукта входит в справочник",
+      "dimension": "validity",
+      "dimension_title": "Достоверность",
+      "table": "policies",
+      "weight": 1.0,
+      "checked": 343,
+      "failed": 8,
+      "score": 0.9766763848396501,
+      "failed_keys": [
+        "P000073",
+        "P000074",
+        "P000075",
+        "P000076",
+        "P000077",
+        "P000078",
+        "P000079",
+        "P000080"
+      ],
+      "failed_rows": [
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81
+      ],
+      "examples": [
+        {
+          "key": "P000073",
+          "row": 74,
+          "detail": "Код продукта входит в справочник"
+        },
+        {
+          "key": "P000074",
+          "row": 75,
+          "detail": "Код продукта входит в справочник"
+        },
+        {
+          "key": "P000075",
+          "row": 76,
+          "detail": "Код продукта входит в справочник"
+        },
+        {
+          "key": "P000076",
+          "row": 77,
+          "detail": "Код продукта входит в справочник"
+        },
+        {
+          "key": "P000077",
+          "row": 78,
+          "detail": "Код продукта входит в справочник"
+        }
+      ]
+    },
+    {
+      "rule_id": "V-policies-status",
+      "title": "Статус договора входит в справочник",
+      "dimension": "validity",
+      "dimension_title": "Достоверность",
+      "table": "policies",
+      "weight": 1.0,
+      "checked": 343,
+      "failed": 8,
+      "score": 0.9766763848396501,
+      "failed_keys": [
+        "P000081",
+        "P000082",
+        "P000083",
+        "P000084",
+        "P000085",
+        "P000086",
+        "P000087",
+        "P000088"
+      ],
+      "failed_rows": [
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89
+      ],
+      "examples": [
+        {
+          "key": "P000081",
+          "row": 82,
+          "detail": "Статус договора входит в справочник"
+        },
+        {
+          "key": "P000082",
+          "row": 83,
+          "detail": "Статус договора входит в справочник"
+        },
+        {
+          "key": "P000083",
+          "row": 84,
+          "detail": "Статус договора входит в справочник"
+        },
+        {
+          "key": "P000084",
+          "row": 85,
+          "detail": "Статус договора входит в справочник"
+        },
+        {
+          "key": "P000085",
+          "row": 86,
+          "detail": "Статус договора входит в справочник"
+        }
+      ]
+    },
+    {
+      "rule_id": "V-policies-premium",
+      "title": "Премия больше нуля",
+      "dimension": "validity",
+      "dimension_title": "Достоверность",
+      "table": "policies",
+      "weight": 1.5,
+      "checked": 343,
+      "failed": 10,
+      "score": 0.9708454810495627,
+      "failed_keys": [
+        "P000063",
+        "P000064",
+        "P000065",
+        "P000066",
+        "P000067",
+        "P000068",
+        "P000069",
+        "P000070",
+        "P000071",
+        "P000072"
+      ],
+      "failed_rows": [
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73
+      ],
+      "examples": [
+        {
+          "key": "P000063",
+          "row": 64,
+          "detail": "Премия больше нуля"
+        },
+        {
+          "key": "P000064",
+          "row": 65,
+          "detail": "Премия больше нуля"
+        },
+        {
+          "key": "P000065",
+          "row": 66,
+          "detail": "Премия больше нуля"
+        },
+        {
+          "key": "P000066",
+          "row": 67,
+          "detail": "Премия больше нуля"
+        },
+        {
+          "key": "P000067",
+          "row": 68,
+          "detail": "Премия больше нуля"
+        }
+      ]
+    },
+    {
+      "rule_id": "V-policies-sum",
+      "title": "Страховая сумма больше нуля",
+      "dimension": "validity",
+      "dimension_title": "Достоверность",
+      "table": "policies",
+      "weight": 1.0,
+      "checked": 343,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "A-policies-premium-band",
+      "title": "Премия находится в контрольном коридоре продукта",
+      "dimension": "accuracy",
+      "dimension_title": "Точность",
+      "table": "policies",
+      "weight": 1.0,
+      "checked": 325,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "A-policies-sum",
+      "title": "Страховая сумма согласована с премией продукта",
+      "dimension": "accuracy",
+      "dimension_title": "Точность",
+      "table": "policies",
+      "weight": 1.0,
+      "checked": 325,
+      "failed": 10,
+      "score": 0.9692307692307692,
+      "failed_keys": [
+        "P000142",
+        "P000147",
+        "P000152",
+        "P000157",
+        "P000162",
+        "P000167",
+        "P000172",
+        "P000177",
+        "P000232",
+        "P000237"
+      ],
+      "failed_rows": [
+        143,
+        148,
+        153,
+        158,
+        163,
+        168,
+        173,
+        178,
+        233,
+        238
+      ],
+      "examples": [
+        {
+          "key": "P000142",
+          "row": 143,
+          "detail": "Страховая сумма согласована с премией продукта"
+        },
+        {
+          "key": "P000147",
+          "row": 148,
+          "detail": "Страховая сумма согласована с премией продукта"
+        },
+        {
+          "key": "P000152",
+          "row": 153,
+          "detail": "Страховая сумма согласована с премией продукта"
+        },
+        {
+          "key": "P000157",
+          "row": 158,
+          "detail": "Страховая сумма согласована с премией продукта"
+        },
+        {
+          "key": "P000162",
+          "row": 163,
+          "detail": "Страховая сумма согласована с премией продукта"
+        }
+      ]
+    },
+    {
+      "rule_id": "K-policies-period",
+      "title": "Дата окончания позже даты начала",
+      "dimension": "consistency",
+      "dimension_title": "Согласованность",
+      "table": "policies",
+      "weight": 1.5,
+      "checked": 343,
+      "failed": 12,
+      "score": 0.9650145772594753,
+      "failed_keys": [
+        "P000041",
+        "P000042",
+        "P000043",
+        "P000044",
+        "P000045",
+        "P000046",
+        "P000047",
+        "P000048",
+        "P000049",
+        "P000050",
+        "P000051",
+        "P000052"
+      ],
+      "failed_rows": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53
+      ],
+      "examples": [
+        {
+          "key": "P000041",
+          "row": 42,
+          "detail": "Дата окончания позже даты начала"
+        },
+        {
+          "key": "P000042",
+          "row": 43,
+          "detail": "Дата окончания позже даты начала"
+        },
+        {
+          "key": "P000043",
+          "row": 44,
+          "detail": "Дата окончания позже даты начала"
+        },
+        {
+          "key": "P000044",
+          "row": 45,
+          "detail": "Дата окончания позже даты начала"
+        },
+        {
+          "key": "P000045",
+          "row": 46,
+          "detail": "Дата окончания позже даты начала"
+        }
+      ]
+    },
+    {
+      "rule_id": "K-policies-issue",
+      "title": "Дата выпуска не позже даты начала ответственности",
+      "dimension": "consistency",
+      "dimension_title": "Согласованность",
+      "table": "policies",
+      "weight": 1.0,
+      "checked": 343,
+      "failed": 10,
+      "score": 0.9708454810495627,
+      "failed_keys": [
+        "P000053",
+        "P000054",
+        "P000055",
+        "P000056",
+        "P000057",
+        "P000058",
+        "P000059",
+        "P000060",
+        "P000061",
+        "P000062"
+      ],
+      "failed_rows": [
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "examples": [
+        {
+          "key": "P000053",
+          "row": 54,
+          "detail": "Дата выпуска не позже даты начала ответственности"
+        },
+        {
+          "key": "P000054",
+          "row": 55,
+          "detail": "Дата выпуска не позже даты начала ответственности"
+        },
+        {
+          "key": "P000055",
+          "row": 56,
+          "detail": "Дата выпуска не позже даты начала ответственности"
+        },
+        {
+          "key": "P000056",
+          "row": 57,
+          "detail": "Дата выпуска не позже даты начала ответственности"
+        },
+        {
+          "key": "P000057",
+          "row": 58,
+          "detail": "Дата выпуска не позже даты начала ответственности"
+        }
+      ]
+    },
+    {
+      "rule_id": "K-policies-client",
+      "title": "Договор ссылается на существующего клиента",
+      "dimension": "consistency",
+      "dimension_title": "Согласованность",
+      "table": "policies",
+      "weight": 2.0,
+      "checked": 343,
+      "failed": 20,
+      "score": 0.9416909620991254,
+      "failed_keys": [
+        "P000109",
+        "P000110",
+        "P000111",
+        "P000112",
+        "P000113",
+        "P000114",
+        "P000115",
+        "P000116",
+        "P000117",
+        "P000118",
+        "P000119",
+        "P000120",
+        "P000121",
+        "P000122",
+        "P000123",
+        "P000124",
+        "P000125",
+        "P000126",
+        "P000127",
+        "P000128"
+      ],
+      "failed_rows": [
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129
+      ],
+      "examples": [
+        {
+          "key": "P000109",
+          "row": 110,
+          "detail": "Договор ссылается на существующего клиента"
+        },
+        {
+          "key": "P000110",
+          "row": 111,
+          "detail": "Договор ссылается на существующего клиента"
+        },
+        {
+          "key": "P000111",
+          "row": 112,
+          "detail": "Договор ссылается на существующего клиента"
+        },
+        {
+          "key": "P000112",
+          "row": 113,
+          "detail": "Договор ссылается на существующего клиента"
+        },
+        {
+          "key": "P000113",
+          "row": 114,
+          "detail": "Договор ссылается на существующего клиента"
+        }
+      ]
+    },
+    {
+      "rule_id": "K-policies-status-period",
+      "title": "Статус договора согласован со сроком на дату среза",
+      "dimension": "consistency",
+      "dimension_title": "Согласованность",
+      "table": "policies",
+      "weight": 1.5,
+      "checked": 275,
+      "failed": 8,
+      "score": 0.9709090909090909,
+      "failed_keys": [
+        "P000101",
+        "P000102",
+        "P000103",
+        "P000104",
+        "P000105",
+        "P000106",
+        "P000107",
+        "P000108"
+      ],
+      "failed_rows": [
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109
+      ],
+      "examples": [
+        {
+          "key": "P000101",
+          "row": 102,
+          "detail": "Статус договора согласован со сроком на дату среза"
+        },
+        {
+          "key": "P000102",
+          "row": 103,
+          "detail": "Статус договора согласован со сроком на дату среза"
+        },
+        {
+          "key": "P000103",
+          "row": 104,
+          "detail": "Статус договора согласован со сроком на дату среза"
+        },
+        {
+          "key": "P000104",
+          "row": 105,
+          "detail": "Статус договора согласован со сроком на дату среза"
+        },
+        {
+          "key": "P000105",
+          "row": 106,
+          "detail": "Статус договора согласован со сроком на дату среза"
+        }
+      ]
+    },
+    {
+      "rule_id": "K-policies-draft-open",
+      "title": "Черновик не имеет уже наступившей даты начала",
+      "dimension": "consistency",
+      "dimension_title": "Согласованность",
+      "table": "policies",
+      "weight": 1.0,
+      "checked": 30,
+      "failed": 5,
+      "score": 0.8333333333333334,
+      "failed_keys": [
+        "P000001",
+        "P000002",
+        "P000003",
+        "P000004",
+        "P000005"
+      ],
+      "failed_rows": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "examples": [
+        {
+          "key": "P000001",
+          "row": 2,
+          "detail": "Черновик не имеет уже наступившей даты начала"
+        },
+        {
+          "key": "P000002",
+          "row": 3,
+          "detail": "Черновик не имеет уже наступившей даты начала"
+        },
+        {
+          "key": "P000003",
+          "row": 4,
+          "detail": "Черновик не имеет уже наступившей даты начала"
+        },
+        {
+          "key": "P000004",
+          "row": 5,
+          "detail": "Черновик не имеет уже наступившей даты начала"
+        },
+        {
+          "key": "P000005",
+          "row": 6,
+          "detail": "Черновик не имеет уже наступившей даты начала"
+        }
+      ]
+    },
+    {
+      "rule_id": "C-policies-object",
+      "title": "Для ОСАГО и каско заполнен объект страхования",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "policies",
+      "weight": 1.0,
+      "checked": 137,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "A-policies-age",
+      "title": "На дату начала договора страхователю от 18 до 100 лет",
+      "dimension": "accuracy",
+      "dimension_title": "Точность",
+      "table": "policies",
+      "weight": 1.5,
+      "checked": 323,
+      "failed": 3,
+      "score": 0.9907120743034056,
+      "failed_keys": [
+        "P000900",
+        "P000901",
+        "P000902"
+      ],
+      "failed_rows": [
+        342,
+        343,
+        344
+      ],
+      "examples": [
+        {
+          "key": "P000900",
+          "row": 342,
+          "detail": "возраст страхователя на дату начала вне диапазона 18–100 лет"
+        },
+        {
+          "key": "P000901",
+          "row": 343,
+          "detail": "возраст страхователя на дату начала вне диапазона 18–100 лет"
+        },
+        {
+          "key": "P000902",
+          "row": 344,
+          "detail": "возраст страхователя на дату начала вне диапазона 18–100 лет"
+        }
+      ]
+    },
+    {
+      "rule_id": "T-policies-load",
+      "title": "Договор загружен в хранилище в пределах двух суток после выпуска",
+      "dimension": "timeliness",
+      "dimension_title": "Своевременность",
+      "table": "policies",
+      "weight": 1.0,
+      "checked": 343,
+      "failed": 15,
+      "score": 0.956268221574344,
+      "failed_keys": [
+        "P000251",
+        "P000252",
+        "P000253",
+        "P000254",
+        "P000255",
+        "P000256",
+        "P000257",
+        "P000258",
+        "P000259",
+        "P000260",
+        "P000261",
+        "P000262",
+        "P000263",
+        "P000264",
+        "P000265"
+      ],
+      "failed_rows": [
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266
+      ],
+      "examples": [
+        {
+          "key": "P000251",
+          "row": 252,
+          "detail": "Договор загружен в хранилище в пределах двух суток после выпуска"
+        },
+        {
+          "key": "P000252",
+          "row": 253,
+          "detail": "Договор загружен в хранилище в пределах двух суток после выпуска"
+        },
+        {
+          "key": "P000253",
+          "row": 254,
+          "detail": "Договор загружен в хранилище в пределах двух суток после выпуска"
+        },
+        {
+          "key": "P000254",
+          "row": 255,
+          "detail": "Договор загружен в хранилище в пределах двух суток после выпуска"
+        },
+        {
+          "key": "P000255",
+          "row": 256,
+          "detail": "Договор загружен в хранилище в пределах двух суток после выпуска"
+        }
+      ]
+    },
+    {
+      "rule_id": "C-claims-claim_id",
+      "title": "Заполненность поля «идентификатор убытка»",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "claims",
+      "weight": 2.0,
+      "checked": 125,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "C-claims-policy_id",
+      "title": "Заполненность поля «ссылка на договор»",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "claims",
+      "weight": 2.0,
+      "checked": 125,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "C-claims-incident_date",
+      "title": "Заполненность поля «дата события»",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "claims",
+      "weight": 1.0,
+      "checked": 125,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "C-claims-reported_date",
+      "title": "Заполненность поля «дата заявления»",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "claims",
+      "weight": 1.0,
+      "checked": 125,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "C-claims-claim_amount",
+      "title": "Заполненность поля «заявленная сумма»",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "claims",
+      "weight": 2.0,
+      "checked": 125,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "C-claims-status",
+      "title": "Заполненность поля «статус убытка»",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "claims",
+      "weight": 1.0,
+      "checked": 125,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "C-claims-loaded_at",
+      "title": "Заполненность поля «дата загрузки»",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "claims",
+      "weight": 1.0,
+      "checked": 125,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "U-claims-claim_id",
+      "title": "Уникальность идентификатора убытка",
+      "dimension": "uniqueness",
+      "dimension_title": "Уникальность",
+      "table": "claims",
+      "weight": 2.0,
+      "checked": 125,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "V-claims-status",
+      "title": "Статус убытка входит в справочник",
+      "dimension": "validity",
+      "dimension_title": "Достоверность",
+      "table": "claims",
+      "weight": 1.0,
+      "checked": 125,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "V-claims-amount",
+      "title": "Заявленная сумма убытка больше нуля",
+      "dimension": "validity",
+      "dimension_title": "Достоверность",
+      "table": "claims",
+      "weight": 1.0,
+      "checked": 125,
+      "failed": 6,
+      "score": 0.952,
+      "failed_keys": [
+        "L000041",
+        "L000042",
+        "L000043",
+        "L000044",
+        "L000045",
+        "L000046"
+      ],
+      "failed_rows": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "examples": [
+        {
+          "key": "L000041",
+          "row": 42,
+          "detail": "Заявленная сумма убытка больше нуля"
+        },
+        {
+          "key": "L000042",
+          "row": 43,
+          "detail": "Заявленная сумма убытка больше нуля"
+        },
+        {
+          "key": "L000043",
+          "row": 44,
+          "detail": "Заявленная сумма убытка больше нуля"
+        },
+        {
+          "key": "L000044",
+          "row": 45,
+          "detail": "Заявленная сумма убытка больше нуля"
+        },
+        {
+          "key": "L000045",
+          "row": 46,
+          "detail": "Заявленная сумма убытка больше нуля"
+        }
+      ]
+    },
+    {
+      "rule_id": "V-claims-actuality",
+      "title": "Даты убытка не позже даты среза",
+      "dimension": "validity",
+      "dimension_title": "Достоверность",
+      "table": "claims",
+      "weight": 1.0,
+      "checked": 125,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "K-claims-policy",
+      "title": "Убыток ссылается на существующий договор",
+      "dimension": "consistency",
+      "dimension_title": "Согласованность",
+      "table": "claims",
+      "weight": 2.0,
+      "checked": 125,
+      "failed": 10,
+      "score": 0.92,
+      "failed_keys": [
+        "L000001",
+        "L000002",
+        "L000003",
+        "L000004",
+        "L000005",
+        "L000006",
+        "L000007",
+        "L000008",
+        "L000009",
+        "L000010"
+      ],
+      "failed_rows": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "examples": [
+        {
+          "key": "L000001",
+          "row": 2,
+          "detail": "Убыток ссылается на существующий договор"
+        },
+        {
+          "key": "L000002",
+          "row": 3,
+          "detail": "Убыток ссылается на существующий договор"
+        },
+        {
+          "key": "L000003",
+          "row": 4,
+          "detail": "Убыток ссылается на существующий договор"
+        },
+        {
+          "key": "L000004",
+          "row": 5,
+          "detail": "Убыток ссылается на существующий договор"
+        },
+        {
+          "key": "L000005",
+          "row": 6,
+          "detail": "Убыток ссылается на существующий договор"
+        }
+      ]
+    },
+    {
+      "rule_id": "K-claims-coverage",
+      "title": "Дата события входит в срок действия договора",
+      "dimension": "consistency",
+      "dimension_title": "Согласованность",
+      "table": "claims",
+      "weight": 2.0,
+      "checked": 115,
+      "failed": 16,
+      "score": 0.8608695652173913,
+      "failed_keys": [
+        "L000011",
+        "L000012",
+        "L000013",
+        "L000014",
+        "L000015",
+        "L000016",
+        "L000017",
+        "L000018",
+        "L000019",
+        "L000020",
+        "L000021",
+        "L000022",
+        "L000023",
+        "L000024",
+        "L000025",
+        "L000026"
+      ],
+      "failed_rows": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "examples": [
+        {
+          "key": "L000011",
+          "row": 12,
+          "detail": "Дата события входит в срок действия договора"
+        },
+        {
+          "key": "L000012",
+          "row": 13,
+          "detail": "Дата события входит в срок действия договора"
+        },
+        {
+          "key": "L000013",
+          "row": 14,
+          "detail": "Дата события входит в срок действия договора"
+        },
+        {
+          "key": "L000014",
+          "row": 15,
+          "detail": "Дата события входит в срок действия договора"
+        },
+        {
+          "key": "L000015",
+          "row": 16,
+          "detail": "Дата события входит в срок действия договора"
+        }
+      ]
+    },
+    {
+      "rule_id": "K-claims-draft",
+      "title": "Убыток не заявлен по договору-черновику",
+      "dimension": "consistency",
+      "dimension_title": "Согласованность",
+      "table": "claims",
+      "weight": 1.5,
+      "checked": 115,
+      "failed": 5,
+      "score": 0.9565217391304348,
+      "failed_keys": [
+        "L000700",
+        "L000701",
+        "L000702",
+        "L000703",
+        "L000704"
+      ],
+      "failed_rows": [
+        122,
+        123,
+        124,
+        125,
+        126
+      ],
+      "examples": [
+        {
+          "key": "L000700",
+          "row": 122,
+          "detail": "Убыток не заявлен по договору-черновику"
+        },
+        {
+          "key": "L000701",
+          "row": 123,
+          "detail": "Убыток не заявлен по договору-черновику"
+        },
+        {
+          "key": "L000702",
+          "row": 124,
+          "detail": "Убыток не заявлен по договору-черновику"
+        },
+        {
+          "key": "L000703",
+          "row": 125,
+          "detail": "Убыток не заявлен по договору-черновику"
+        },
+        {
+          "key": "L000704",
+          "row": 126,
+          "detail": "Убыток не заявлен по договору-черновику"
+        }
+      ]
+    },
+    {
+      "rule_id": "K-claims-payout-cap",
+      "title": "Выплата не превышает заявленную сумму",
+      "dimension": "consistency",
+      "dimension_title": "Согласованность",
+      "table": "claims",
+      "weight": 2.0,
+      "checked": 74,
+      "failed": 8,
+      "score": 0.8918918918918919,
+      "failed_keys": [
+        "L000027",
+        "L000028",
+        "L000029",
+        "L000030",
+        "L000031",
+        "L000032",
+        "L000033",
+        "L000034"
+      ],
+      "failed_rows": [
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "examples": [
+        {
+          "key": "L000027",
+          "row": 28,
+          "detail": "Выплата не превышает заявленную сумму"
+        },
+        {
+          "key": "L000028",
+          "row": 29,
+          "detail": "Выплата не превышает заявленную сумму"
+        },
+        {
+          "key": "L000029",
+          "row": 30,
+          "detail": "Выплата не превышает заявленную сумму"
+        },
+        {
+          "key": "L000030",
+          "row": 31,
+          "detail": "Выплата не превышает заявленную сумму"
+        },
+        {
+          "key": "L000031",
+          "row": 32,
+          "detail": "Выплата не превышает заявленную сумму"
+        }
+      ]
+    },
+    {
+      "rule_id": "K-claims-paid-flag",
+      "title": "Выплата согласована со статусом убытка",
+      "dimension": "consistency",
+      "dimension_title": "Согласованность",
+      "table": "claims",
+      "weight": 1.5,
+      "checked": 125,
+      "failed": 6,
+      "score": 0.952,
+      "failed_keys": [
+        "L000035",
+        "L000036",
+        "L000037",
+        "L000038",
+        "L000039",
+        "L000040"
+      ],
+      "failed_rows": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "examples": [
+        {
+          "key": "L000035",
+          "row": 36,
+          "detail": "Выплата согласована со статусом убытка"
+        },
+        {
+          "key": "L000036",
+          "row": 37,
+          "detail": "Выплата согласована со статусом убытка"
+        },
+        {
+          "key": "L000037",
+          "row": 38,
+          "detail": "Выплата согласована со статусом убытка"
+        },
+        {
+          "key": "L000038",
+          "row": 39,
+          "detail": "Выплата согласована со статусом убытка"
+        },
+        {
+          "key": "L000039",
+          "row": 40,
+          "detail": "Выплата согласована со статусом убытка"
+        }
+      ]
+    },
+    {
+      "rule_id": "K-claims-order",
+      "title": "Дата заявления не раньше даты события",
+      "dimension": "consistency",
+      "dimension_title": "Согласованность",
+      "table": "claims",
+      "weight": 1.5,
+      "checked": 125,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "A-claims-sum",
+      "title": "Заявленная сумма не превышает страховую сумму договора",
+      "dimension": "accuracy",
+      "dimension_title": "Точность",
+      "table": "claims",
+      "weight": 1.5,
+      "checked": 109,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "T-claims-load",
+      "title": "Убыток загружен в хранилище в пределах трёх суток после заявления",
+      "dimension": "timeliness",
+      "dimension_title": "Своевременность",
+      "table": "claims",
+      "weight": 1.0,
+      "checked": 125,
+      "failed": 10,
+      "score": 0.92,
+      "failed_keys": [
+        "L000047",
+        "L000048",
+        "L000049",
+        "L000050",
+        "L000051",
+        "L000052",
+        "L000053",
+        "L000054",
+        "L000055",
+        "L000056"
+      ],
+      "failed_rows": [
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "examples": [
+        {
+          "key": "L000047",
+          "row": 48,
+          "detail": "Убыток загружен в хранилище в пределах трёх суток после заявления"
+        },
+        {
+          "key": "L000048",
+          "row": 49,
+          "detail": "Убыток загружен в хранилище в пределах трёх суток после заявления"
+        },
+        {
+          "key": "L000049",
+          "row": 50,
+          "detail": "Убыток загружен в хранилище в пределах трёх суток после заявления"
+        },
+        {
+          "key": "L000050",
+          "row": 51,
+          "detail": "Убыток загружен в хранилище в пределах трёх суток после заявления"
+        },
+        {
+          "key": "L000051",
+          "row": 52,
+          "detail": "Убыток загружен в хранилище в пределах трёх суток после заявления"
+        }
+      ]
+    },
+    {
+      "rule_id": "T-claims-notice",
+      "title": "Заявление подано не позднее 30 суток после события",
+      "dimension": "timeliness",
+      "dimension_title": "Своевременность",
+      "table": "claims",
+      "weight": 1.0,
+      "checked": 125,
+      "failed": 10,
+      "score": 0.92,
+      "failed_keys": [
+        "L000057",
+        "L000058",
+        "L000059",
+        "L000060",
+        "L000061",
+        "L000062",
+        "L000063",
+        "L000064",
+        "L000065",
+        "L000066"
+      ],
+      "failed_rows": [
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67
+      ],
+      "examples": [
+        {
+          "key": "L000057",
+          "row": 58,
+          "detail": "Заявление подано не позднее 30 суток после события"
+        },
+        {
+          "key": "L000058",
+          "row": 59,
+          "detail": "Заявление подано не позднее 30 суток после события"
+        },
+        {
+          "key": "L000059",
+          "row": 60,
+          "detail": "Заявление подано не позднее 30 суток после события"
+        },
+        {
+          "key": "L000060",
+          "row": 61,
+          "detail": "Заявление подано не позднее 30 суток после события"
+        },
+        {
+          "key": "L000061",
+          "row": 62,
+          "detail": "Заявление подано не позднее 30 суток после события"
+        }
+      ]
+    },
+    {
+      "rule_id": "C-payments-payment_id",
+      "title": "Заполненность поля «идентификатор платежа»",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "payments",
+      "weight": 2.0,
+      "checked": 345,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "C-payments-policy_id",
+      "title": "Заполненность поля «ссылка на договор»",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "payments",
+      "weight": 2.0,
+      "checked": 345,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "C-payments-payment_date",
+      "title": "Заполненность поля «дата платежа»",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "payments",
+      "weight": 1.0,
+      "checked": 345,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "C-payments-amount",
+      "title": "Заполненность поля «сумма»",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "payments",
+      "weight": 2.0,
+      "checked": 345,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "C-payments-status",
+      "title": "Заполненность поля «статус платежа»",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "payments",
+      "weight": 1.0,
+      "checked": 345,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "C-payments-purpose",
+      "title": "Заполненность поля «назначение»",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "payments",
+      "weight": 1.0,
+      "checked": 345,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "C-payments-loaded_at",
+      "title": "Заполненность поля «дата загрузки»",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "payments",
+      "weight": 1.0,
+      "checked": 345,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "U-payments-payment_id",
+      "title": "Уникальность идентификатора платежа",
+      "dimension": "uniqueness",
+      "dimension_title": "Уникальность",
+      "table": "payments",
+      "weight": 2.0,
+      "checked": 345,
+      "failed": 6,
+      "score": 0.9826086956521739,
+      "failed_keys": [
+        "Y000001",
+        "Y000002",
+        "Y000003",
+        "Y000004",
+        "Y000005",
+        "Y000006"
+      ],
+      "failed_rows": [
+        341,
+        342,
+        343,
+        344,
+        345,
+        346
+      ],
+      "examples": [
+        {
+          "key": "Y000001",
+          "row": 341,
+          "detail": "повтор значения Y000001"
+        },
+        {
+          "key": "Y000002",
+          "row": 342,
+          "detail": "повтор значения Y000002"
+        },
+        {
+          "key": "Y000003",
+          "row": 343,
+          "detail": "повтор значения Y000003"
+        },
+        {
+          "key": "Y000004",
+          "row": 344,
+          "detail": "повтор значения Y000004"
+        },
+        {
+          "key": "Y000005",
+          "row": 345,
+          "detail": "повтор значения Y000005"
+        }
+      ]
+    },
+    {
+      "rule_id": "V-payments-status",
+      "title": "Статус платежа входит в справочник",
+      "dimension": "validity",
+      "dimension_title": "Достоверность",
+      "table": "payments",
+      "weight": 1.0,
+      "checked": 345,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "V-payments-purpose",
+      "title": "Назначение платежа входит в справочник",
+      "dimension": "validity",
+      "dimension_title": "Достоверность",
+      "table": "payments",
+      "weight": 1.0,
+      "checked": 345,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    },
+    {
+      "rule_id": "V-payments-amount",
+      "title": "Сумма платежа больше нуля",
+      "dimension": "validity",
+      "dimension_title": "Достоверность",
+      "table": "payments",
+      "weight": 1.0,
+      "checked": 345,
+      "failed": 8,
+      "score": 0.9768115942028985,
+      "failed_keys": [
+        "Y009100",
+        "Y009101",
+        "Y009102",
+        "Y009103",
+        "Y009104",
+        "Y009105",
+        "Y009106",
+        "Y009107"
+      ],
+      "failed_rows": [
+        325,
+        326,
+        327,
+        328,
+        329,
+        330,
+        331,
+        332
+      ],
+      "examples": [
+        {
+          "key": "Y009100",
+          "row": 325,
+          "detail": "Сумма платежа больше нуля"
+        },
+        {
+          "key": "Y009101",
+          "row": 326,
+          "detail": "Сумма платежа больше нуля"
+        },
+        {
+          "key": "Y009102",
+          "row": 327,
+          "detail": "Сумма платежа больше нуля"
+        },
+        {
+          "key": "Y009103",
+          "row": 328,
+          "detail": "Сумма платежа больше нуля"
+        },
+        {
+          "key": "Y009104",
+          "row": 329,
+          "detail": "Сумма платежа больше нуля"
+        }
+      ]
+    },
+    {
+      "rule_id": "K-payments-policy",
+      "title": "Платёж ссылается на существующий договор",
+      "dimension": "consistency",
+      "dimension_title": "Согласованность",
+      "table": "payments",
+      "weight": 2.0,
+      "checked": 345,
+      "failed": 10,
+      "score": 0.9710144927536232,
+      "failed_keys": [
+        "Y009000",
+        "Y009001",
+        "Y009002",
+        "Y009003",
+        "Y009004",
+        "Y009005",
+        "Y009006",
+        "Y009007",
+        "Y009008",
+        "Y009009"
+      ],
+      "failed_rows": [
+        315,
+        316,
+        317,
+        318,
+        319,
+        320,
+        321,
+        322,
+        323,
+        324
+      ],
+      "examples": [
+        {
+          "key": "Y009000",
+          "row": 315,
+          "detail": "Платёж ссылается на существующий договор"
+        },
+        {
+          "key": "Y009001",
+          "row": 316,
+          "detail": "Платёж ссылается на существующий договор"
+        },
+        {
+          "key": "Y009002",
+          "row": 317,
+          "detail": "Платёж ссылается на существующий договор"
+        },
+        {
+          "key": "Y009003",
+          "row": 318,
+          "detail": "Платёж ссылается на существующий договор"
+        },
+        {
+          "key": "Y009004",
+          "row": 319,
+          "detail": "Платёж ссылается на существующий договор"
+        }
+      ]
+    },
+    {
+      "rule_id": "K-payments-date",
+      "title": "Дата платежа не раньше даты выпуска договора",
+      "dimension": "consistency",
+      "dimension_title": "Согласованность",
+      "table": "payments",
+      "weight": 1.0,
+      "checked": 335,
+      "failed": 8,
+      "score": 0.9761194029850746,
+      "failed_keys": [
+        "Y009200",
+        "Y009201",
+        "Y009202",
+        "Y009203",
+        "Y009204",
+        "Y009205",
+        "Y009206",
+        "Y009207"
+      ],
+      "failed_rows": [
+        333,
+        334,
+        335,
+        336,
+        337,
+        338,
+        339,
+        340
+      ],
+      "examples": [
+        {
+          "key": "Y009200",
+          "row": 333,
+          "detail": "платёж раньше выпуска договора"
+        },
+        {
+          "key": "Y009201",
+          "row": 334,
+          "detail": "платёж раньше выпуска договора"
+        },
+        {
+          "key": "Y009202",
+          "row": 335,
+          "detail": "платёж раньше выпуска договора"
+        },
+        {
+          "key": "Y009203",
+          "row": 336,
+          "detail": "платёж раньше выпуска договора"
+        },
+        {
+          "key": "Y009204",
+          "row": 337,
+          "detail": "платёж раньше выпуска договора"
+        }
+      ]
+    },
+    {
+      "rule_id": "K-payments-premium",
+      "title": "По действующему договору премия оплачена полностью",
+      "dimension": "consistency",
+      "dimension_title": "Согласованность",
+      "table": "policies",
+      "weight": 2.0,
+      "checked": 191,
+      "failed": 36,
+      "score": 0.8115183246073299,
+      "failed_keys": [
+        "P000141",
+        "P000142",
+        "P000143",
+        "P000144",
+        "P000145",
+        "P000146",
+        "P000147",
+        "P000148",
+        "P000149",
+        "P000150",
+        "P000151",
+        "P000152",
+        "P000153",
+        "P000154",
+        "P000155",
+        "P000156",
+        "P000157",
+        "P000158",
+        "P000159",
+        "P000160",
+        "P000161",
+        "P000162",
+        "P000163",
+        "P000164",
+        "P000165",
+        "P000166",
+        "P000167",
+        "P000168",
+        "P000169",
+        "P000170",
+        "P000171",
+        "P000172",
+        "P000173",
+        "P000174",
+        "P000175",
+        "P000176"
+      ],
+      "failed_rows": [
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177
+      ],
+      "examples": [
+        {
+          "key": "P000141",
+          "row": 142,
+          "detail": "оплачено 3650.00 при премии 7300.00"
+        },
+        {
+          "key": "P000142",
+          "row": 143,
+          "detail": "оплачено 31250.00 при премии 62500.00"
+        },
+        {
+          "key": "P000143",
+          "row": 144,
+          "detail": "оплачено 5000.00 при премии 10000.00"
+        },
+        {
+          "key": "P000144",
+          "row": 145,
+          "detail": "оплачено 9850.00 при премии 19700.00"
+        },
+        {
+          "key": "P000145",
+          "row": 146,
+          "detail": "оплачено 10000.00 при премии 20000.00"
+        }
+      ]
+    },
+    {
+      "rule_id": "T-payments-load",
+      "title": "Платёж загружен в хранилище в пределах двух суток",
+      "dimension": "timeliness",
+      "dimension_title": "Своевременность",
+      "table": "payments",
+      "weight": 1.0,
+      "checked": 345,
+      "failed": 0,
+      "score": 1.0,
+      "failed_keys": [],
+      "failed_rows": [],
+      "examples": []
+    }
+  ],
+  "blocking_rules": [
+    {
+      "rule_id": "K-payments-premium",
+      "title": "По действующему договору премия оплачена полностью",
+      "dimension": "consistency",
+      "dimension_title": "Согласованность",
+      "table": "policies",
+      "weight": 2.0,
+      "checked": 191,
+      "failed": 36,
+      "score": 0.8115183246073299,
+      "failed_keys": [
+        "P000141",
+        "P000142",
+        "P000143",
+        "P000144",
+        "P000145",
+        "P000146",
+        "P000147",
+        "P000148",
+        "P000149",
+        "P000150",
+        "P000151",
+        "P000152",
+        "P000153",
+        "P000154",
+        "P000155",
+        "P000156",
+        "P000157",
+        "P000158",
+        "P000159",
+        "P000160",
+        "P000161",
+        "P000162",
+        "P000163",
+        "P000164",
+        "P000165",
+        "P000166",
+        "P000167",
+        "P000168",
+        "P000169",
+        "P000170",
+        "P000171",
+        "P000172",
+        "P000173",
+        "P000174",
+        "P000175",
+        "P000176"
+      ],
+      "failed_rows": [
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177
+      ],
+      "examples": [
+        {
+          "key": "P000141",
+          "row": 142,
+          "detail": "оплачено 3650.00 при премии 7300.00"
+        },
+        {
+          "key": "P000142",
+          "row": 143,
+          "detail": "оплачено 31250.00 при премии 62500.00"
+        },
+        {
+          "key": "P000143",
+          "row": 144,
+          "detail": "оплачено 5000.00 при премии 10000.00"
+        },
+        {
+          "key": "P000144",
+          "row": 145,
+          "detail": "оплачено 9850.00 при премии 19700.00"
+        },
+        {
+          "key": "P000145",
+          "row": 146,
+          "detail": "оплачено 10000.00 при премии 20000.00"
+        }
+      ]
+    },
+    {
+      "rule_id": "K-claims-coverage",
+      "title": "Дата события входит в срок действия договора",
+      "dimension": "consistency",
+      "dimension_title": "Согласованность",
+      "table": "claims",
+      "weight": 2.0,
+      "checked": 115,
+      "failed": 16,
+      "score": 0.8608695652173913,
+      "failed_keys": [
+        "L000011",
+        "L000012",
+        "L000013",
+        "L000014",
+        "L000015",
+        "L000016",
+        "L000017",
+        "L000018",
+        "L000019",
+        "L000020",
+        "L000021",
+        "L000022",
+        "L000023",
+        "L000024",
+        "L000025",
+        "L000026"
+      ],
+      "failed_rows": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "examples": [
+        {
+          "key": "L000011",
+          "row": 12,
+          "detail": "Дата события входит в срок действия договора"
+        },
+        {
+          "key": "L000012",
+          "row": 13,
+          "detail": "Дата события входит в срок действия договора"
+        },
+        {
+          "key": "L000013",
+          "row": 14,
+          "detail": "Дата события входит в срок действия договора"
+        },
+        {
+          "key": "L000014",
+          "row": 15,
+          "detail": "Дата события входит в срок действия договора"
+        },
+        {
+          "key": "L000015",
+          "row": 16,
+          "detail": "Дата события входит в срок действия договора"
+        }
+      ]
+    },
+    {
+      "rule_id": "K-claims-payout-cap",
+      "title": "Выплата не превышает заявленную сумму",
+      "dimension": "consistency",
+      "dimension_title": "Согласованность",
+      "table": "claims",
+      "weight": 2.0,
+      "checked": 74,
+      "failed": 8,
+      "score": 0.8918918918918919,
+      "failed_keys": [
+        "L000027",
+        "L000028",
+        "L000029",
+        "L000030",
+        "L000031",
+        "L000032",
+        "L000033",
+        "L000034"
+      ],
+      "failed_rows": [
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "examples": [
+        {
+          "key": "L000027",
+          "row": 28,
+          "detail": "Выплата не превышает заявленную сумму"
+        },
+        {
+          "key": "L000028",
+          "row": 29,
+          "detail": "Выплата не превышает заявленную сумму"
+        },
+        {
+          "key": "L000029",
+          "row": 30,
+          "detail": "Выплата не превышает заявленную сумму"
+        },
+        {
+          "key": "L000030",
+          "row": 31,
+          "detail": "Выплата не превышает заявленную сумму"
+        },
+        {
+          "key": "L000031",
+          "row": 32,
+          "detail": "Выплата не превышает заявленную сумму"
+        }
+      ]
+    },
+    {
+      "rule_id": "K-claims-policy",
+      "title": "Убыток ссылается на существующий договор",
+      "dimension": "consistency",
+      "dimension_title": "Согласованность",
+      "table": "claims",
+      "weight": 2.0,
+      "checked": 125,
+      "failed": 10,
+      "score": 0.92,
+      "failed_keys": [
+        "L000001",
+        "L000002",
+        "L000003",
+        "L000004",
+        "L000005",
+        "L000006",
+        "L000007",
+        "L000008",
+        "L000009",
+        "L000010"
+      ],
+      "failed_rows": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "examples": [
+        {
+          "key": "L000001",
+          "row": 2,
+          "detail": "Убыток ссылается на существующий договор"
+        },
+        {
+          "key": "L000002",
+          "row": 3,
+          "detail": "Убыток ссылается на существующий договор"
+        },
+        {
+          "key": "L000003",
+          "row": 4,
+          "detail": "Убыток ссылается на существующий договор"
+        },
+        {
+          "key": "L000004",
+          "row": 5,
+          "detail": "Убыток ссылается на существующий договор"
+        },
+        {
+          "key": "L000005",
+          "row": 6,
+          "detail": "Убыток ссылается на существующий договор"
+        }
+      ]
+    },
+    {
+      "rule_id": "V-clients-inn",
+      "title": "Контрольное число ИНН",
+      "dimension": "validity",
+      "dimension_title": "Достоверность",
+      "table": "clients",
+      "weight": 2.0,
+      "checked": 256,
+      "failed": 15,
+      "score": 0.94140625,
+      "failed_keys": [
+        "C000055",
+        "C000056",
+        "C000057",
+        "C000058",
+        "C000059",
+        "C000060",
+        "C000061",
+        "C000062",
+        "C000063",
+        "C000064",
+        "C000065",
+        "C000066",
+        "C000067",
+        "C000068",
+        "C000069"
+      ],
+      "failed_rows": [
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70
+      ],
+      "examples": [
+        {
+          "key": "C000055",
+          "row": 56,
+          "detail": "Контрольное число ИНН"
+        },
+        {
+          "key": "C000056",
+          "row": 57,
+          "detail": "Контрольное число ИНН"
+        },
+        {
+          "key": "C000057",
+          "row": 58,
+          "detail": "Контрольное число ИНН"
+        },
+        {
+          "key": "C000058",
+          "row": 59,
+          "detail": "Контрольное число ИНН"
+        },
+        {
+          "key": "C000059",
+          "row": 60,
+          "detail": "Контрольное число ИНН"
+        }
+      ]
+    },
+    {
+      "rule_id": "K-policies-client",
+      "title": "Договор ссылается на существующего клиента",
+      "dimension": "consistency",
+      "dimension_title": "Согласованность",
+      "table": "policies",
+      "weight": 2.0,
+      "checked": 343,
+      "failed": 20,
+      "score": 0.9416909620991254,
+      "failed_keys": [
+        "P000109",
+        "P000110",
+        "P000111",
+        "P000112",
+        "P000113",
+        "P000114",
+        "P000115",
+        "P000116",
+        "P000117",
+        "P000118",
+        "P000119",
+        "P000120",
+        "P000121",
+        "P000122",
+        "P000123",
+        "P000124",
+        "P000125",
+        "P000126",
+        "P000127",
+        "P000128"
+      ],
+      "failed_rows": [
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129
+      ],
+      "examples": [
+        {
+          "key": "P000109",
+          "row": 110,
+          "detail": "Договор ссылается на существующего клиента"
+        },
+        {
+          "key": "P000110",
+          "row": 111,
+          "detail": "Договор ссылается на существующего клиента"
+        },
+        {
+          "key": "P000111",
+          "row": 112,
+          "detail": "Договор ссылается на существующего клиента"
+        },
+        {
+          "key": "P000112",
+          "row": 113,
+          "detail": "Договор ссылается на существующего клиента"
+        },
+        {
+          "key": "P000113",
+          "row": 114,
+          "detail": "Договор ссылается на существующего клиента"
+        }
+      ]
+    }
+  ],
+  "worst_rules": [
+    {
+      "rule_id": "K-payments-premium",
+      "title": "По действующему договору премия оплачена полностью",
+      "dimension": "consistency",
+      "dimension_title": "Согласованность",
+      "table": "policies",
+      "weight": 2.0,
+      "checked": 191,
+      "failed": 36,
+      "score": 0.8115183246073299,
+      "failed_keys": [
+        "P000141",
+        "P000142",
+        "P000143",
+        "P000144",
+        "P000145",
+        "P000146",
+        "P000147",
+        "P000148",
+        "P000149",
+        "P000150",
+        "P000151",
+        "P000152",
+        "P000153",
+        "P000154",
+        "P000155",
+        "P000156",
+        "P000157",
+        "P000158",
+        "P000159",
+        "P000160",
+        "P000161",
+        "P000162",
+        "P000163",
+        "P000164",
+        "P000165",
+        "P000166",
+        "P000167",
+        "P000168",
+        "P000169",
+        "P000170",
+        "P000171",
+        "P000172",
+        "P000173",
+        "P000174",
+        "P000175",
+        "P000176"
+      ],
+      "failed_rows": [
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177
+      ],
+      "examples": [
+        {
+          "key": "P000141",
+          "row": 142,
+          "detail": "оплачено 3650.00 при премии 7300.00"
+        },
+        {
+          "key": "P000142",
+          "row": 143,
+          "detail": "оплачено 31250.00 при премии 62500.00"
+        },
+        {
+          "key": "P000143",
+          "row": 144,
+          "detail": "оплачено 5000.00 при премии 10000.00"
+        },
+        {
+          "key": "P000144",
+          "row": 145,
+          "detail": "оплачено 9850.00 при премии 19700.00"
+        },
+        {
+          "key": "P000145",
+          "row": 146,
+          "detail": "оплачено 10000.00 при премии 20000.00"
+        }
+      ]
+    },
+    {
+      "rule_id": "C-clients-phone",
+      "title": "Заполненность поля «телефон» клиента",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "clients",
+      "weight": 1.0,
+      "checked": 256,
+      "failed": 24,
+      "score": 0.90625,
+      "failed_keys": [
+        "C000019",
+        "C000020",
+        "C000021",
+        "C000022",
+        "C000023",
+        "C000024",
+        "C000025",
+        "C000026",
+        "C000027",
+        "C000028",
+        "C000029",
+        "C000030",
+        "C000031",
+        "C000032",
+        "C000033",
+        "C000034",
+        "C000035",
+        "C000036",
+        "C000037",
+        "C000038",
+        "C000039",
+        "C000040",
+        "C000041",
+        "C000042"
+      ],
+      "failed_rows": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43
+      ],
+      "examples": [
+        {
+          "key": "C000019",
+          "row": 20,
+          "detail": "Заполненность поля «телефон» клиента"
+        },
+        {
+          "key": "C000020",
+          "row": 21,
+          "detail": "Заполненность поля «телефон» клиента"
+        },
+        {
+          "key": "C000021",
+          "row": 22,
+          "detail": "Заполненность поля «телефон» клиента"
+        },
+        {
+          "key": "C000022",
+          "row": 23,
+          "detail": "Заполненность поля «телефон» клиента"
+        },
+        {
+          "key": "C000023",
+          "row": 24,
+          "detail": "Заполненность поля «телефон» клиента"
+        }
+      ]
+    },
+    {
+      "rule_id": "K-policies-client",
+      "title": "Договор ссылается на существующего клиента",
+      "dimension": "consistency",
+      "dimension_title": "Согласованность",
+      "table": "policies",
+      "weight": 2.0,
+      "checked": 343,
+      "failed": 20,
+      "score": 0.9416909620991254,
+      "failed_keys": [
+        "P000109",
+        "P000110",
+        "P000111",
+        "P000112",
+        "P000113",
+        "P000114",
+        "P000115",
+        "P000116",
+        "P000117",
+        "P000118",
+        "P000119",
+        "P000120",
+        "P000121",
+        "P000122",
+        "P000123",
+        "P000124",
+        "P000125",
+        "P000126",
+        "P000127",
+        "P000128"
+      ],
+      "failed_rows": [
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129
+      ],
+      "examples": [
+        {
+          "key": "P000109",
+          "row": 110,
+          "detail": "Договор ссылается на существующего клиента"
+        },
+        {
+          "key": "P000110",
+          "row": 111,
+          "detail": "Договор ссылается на существующего клиента"
+        },
+        {
+          "key": "P000111",
+          "row": 112,
+          "detail": "Договор ссылается на существующего клиента"
+        },
+        {
+          "key": "P000112",
+          "row": 113,
+          "detail": "Договор ссылается на существующего клиента"
+        },
+        {
+          "key": "P000113",
+          "row": 114,
+          "detail": "Договор ссылается на существующего клиента"
+        }
+      ]
+    },
+    {
+      "rule_id": "C-clients-full_name",
+      "title": "Заполненность поля «ФИО» клиента",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "clients",
+      "weight": 1.0,
+      "checked": 256,
+      "failed": 18,
+      "score": 0.9296875,
+      "failed_keys": [
+        "C000001",
+        "C000002",
+        "C000003",
+        "C000004",
+        "C000005",
+        "C000006",
+        "C000007",
+        "C000008",
+        "C000009",
+        "C000010",
+        "C000011",
+        "C000012",
+        "C000013",
+        "C000014",
+        "C000015",
+        "C000016",
+        "C000017",
+        "C000018"
+      ],
+      "failed_rows": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "examples": [
+        {
+          "key": "C000001",
+          "row": 2,
+          "detail": "Заполненность поля «ФИО» клиента"
+        },
+        {
+          "key": "C000002",
+          "row": 3,
+          "detail": "Заполненность поля «ФИО» клиента"
+        },
+        {
+          "key": "C000003",
+          "row": 4,
+          "detail": "Заполненность поля «ФИО» клиента"
+        },
+        {
+          "key": "C000004",
+          "row": 5,
+          "detail": "Заполненность поля «ФИО» клиента"
+        },
+        {
+          "key": "C000005",
+          "row": 6,
+          "detail": "Заполненность поля «ФИО» клиента"
+        }
+      ]
+    },
+    {
+      "rule_id": "K-claims-coverage",
+      "title": "Дата события входит в срок действия договора",
+      "dimension": "consistency",
+      "dimension_title": "Согласованность",
+      "table": "claims",
+      "weight": 2.0,
+      "checked": 115,
+      "failed": 16,
+      "score": 0.8608695652173913,
+      "failed_keys": [
+        "L000011",
+        "L000012",
+        "L000013",
+        "L000014",
+        "L000015",
+        "L000016",
+        "L000017",
+        "L000018",
+        "L000019",
+        "L000020",
+        "L000021",
+        "L000022",
+        "L000023",
+        "L000024",
+        "L000025",
+        "L000026"
+      ],
+      "failed_rows": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "examples": [
+        {
+          "key": "L000011",
+          "row": 12,
+          "detail": "Дата события входит в срок действия договора"
+        },
+        {
+          "key": "L000012",
+          "row": 13,
+          "detail": "Дата события входит в срок действия договора"
+        },
+        {
+          "key": "L000013",
+          "row": 14,
+          "detail": "Дата события входит в срок действия договора"
+        },
+        {
+          "key": "L000014",
+          "row": 15,
+          "detail": "Дата события входит в срок действия договора"
+        },
+        {
+          "key": "L000015",
+          "row": 16,
+          "detail": "Дата события входит в срок действия договора"
+        }
+      ]
+    },
+    {
+      "rule_id": "T-clients-freshness",
+      "title": "Карточка клиента обновлялась не ранее 365 суток до среза",
+      "dimension": "timeliness",
+      "dimension_title": "Своевременность",
+      "table": "clients",
+      "weight": 1.0,
+      "checked": 256,
+      "failed": 16,
+      "score": 0.9375,
+      "failed_keys": [
+        "C000021",
+        "C000022",
+        "C000023",
+        "C000024",
+        "C000025",
+        "C000026",
+        "C000027",
+        "C000028",
+        "C000029",
+        "C000030",
+        "C000031",
+        "C000032",
+        "C000033",
+        "C000034",
+        "C000035",
+        "C000036"
+      ],
+      "failed_rows": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "examples": [
+        {
+          "key": "C000021",
+          "row": 22,
+          "detail": "Карточка клиента обновлялась не ранее 365 суток до среза"
+        },
+        {
+          "key": "C000022",
+          "row": 23,
+          "detail": "Карточка клиента обновлялась не ранее 365 суток до среза"
+        },
+        {
+          "key": "C000023",
+          "row": 24,
+          "detail": "Карточка клиента обновлялась не ранее 365 суток до среза"
+        },
+        {
+          "key": "C000024",
+          "row": 25,
+          "detail": "Карточка клиента обновлялась не ранее 365 суток до среза"
+        },
+        {
+          "key": "C000025",
+          "row": 26,
+          "detail": "Карточка клиента обновлялась не ранее 365 суток до среза"
+        }
+      ]
+    },
+    {
+      "rule_id": "V-clients-inn",
+      "title": "Контрольное число ИНН",
+      "dimension": "validity",
+      "dimension_title": "Достоверность",
+      "table": "clients",
+      "weight": 2.0,
+      "checked": 256,
+      "failed": 15,
+      "score": 0.94140625,
+      "failed_keys": [
+        "C000055",
+        "C000056",
+        "C000057",
+        "C000058",
+        "C000059",
+        "C000060",
+        "C000061",
+        "C000062",
+        "C000063",
+        "C000064",
+        "C000065",
+        "C000066",
+        "C000067",
+        "C000068",
+        "C000069"
+      ],
+      "failed_rows": [
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70
+      ],
+      "examples": [
+        {
+          "key": "C000055",
+          "row": 56,
+          "detail": "Контрольное число ИНН"
+        },
+        {
+          "key": "C000056",
+          "row": 57,
+          "detail": "Контрольное число ИНН"
+        },
+        {
+          "key": "C000057",
+          "row": 58,
+          "detail": "Контрольное число ИНН"
+        },
+        {
+          "key": "C000058",
+          "row": 59,
+          "detail": "Контрольное число ИНН"
+        },
+        {
+          "key": "C000059",
+          "row": 60,
+          "detail": "Контрольное число ИНН"
+        }
+      ]
+    },
+    {
+      "rule_id": "T-policies-load",
+      "title": "Договор загружен в хранилище в пределах двух суток после выпуска",
+      "dimension": "timeliness",
+      "dimension_title": "Своевременность",
+      "table": "policies",
+      "weight": 1.0,
+      "checked": 343,
+      "failed": 15,
+      "score": 0.956268221574344,
+      "failed_keys": [
+        "P000251",
+        "P000252",
+        "P000253",
+        "P000254",
+        "P000255",
+        "P000256",
+        "P000257",
+        "P000258",
+        "P000259",
+        "P000260",
+        "P000261",
+        "P000262",
+        "P000263",
+        "P000264",
+        "P000265"
+      ],
+      "failed_rows": [
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266
+      ],
+      "examples": [
+        {
+          "key": "P000251",
+          "row": 252,
+          "detail": "Договор загружен в хранилище в пределах двух суток после выпуска"
+        },
+        {
+          "key": "P000252",
+          "row": 253,
+          "detail": "Договор загружен в хранилище в пределах двух суток после выпуска"
+        },
+        {
+          "key": "P000253",
+          "row": 254,
+          "detail": "Договор загружен в хранилище в пределах двух суток после выпуска"
+        },
+        {
+          "key": "P000254",
+          "row": 255,
+          "detail": "Договор загружен в хранилище в пределах двух суток после выпуска"
+        },
+        {
+          "key": "P000255",
+          "row": 256,
+          "detail": "Договор загружен в хранилище в пределах двух суток после выпуска"
+        }
+      ]
+    },
+    {
+      "rule_id": "V-clients-phone",
+      "title": "Формат телефона клиента (+7 и 10 цифр)",
+      "dimension": "validity",
+      "dimension_title": "Достоверность",
+      "table": "clients",
+      "weight": 1.0,
+      "checked": 232,
+      "failed": 12,
+      "score": 0.9482758620689655,
+      "failed_keys": [
+        "C000055",
+        "C000056",
+        "C000057",
+        "C000058",
+        "C000059",
+        "C000060",
+        "C000061",
+        "C000062",
+        "C000063",
+        "C000064",
+        "C000065",
+        "C000066"
+      ],
+      "failed_rows": [
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67
+      ],
+      "examples": [
+        {
+          "key": "C000055",
+          "row": 56,
+          "detail": "Формат телефона клиента (+7 и 10 цифр)"
+        },
+        {
+          "key": "C000056",
+          "row": 57,
+          "detail": "Формат телефона клиента (+7 и 10 цифр)"
+        },
+        {
+          "key": "C000057",
+          "row": 58,
+          "detail": "Формат телефона клиента (+7 и 10 цифр)"
+        },
+        {
+          "key": "C000058",
+          "row": 59,
+          "detail": "Формат телефона клиента (+7 и 10 цифр)"
+        },
+        {
+          "key": "C000059",
+          "row": 60,
+          "detail": "Формат телефона клиента (+7 и 10 цифр)"
+        }
+      ]
+    },
+    {
+      "rule_id": "C-clients-email",
+      "title": "Заполненность поля «электронная почта» клиента",
+      "dimension": "completeness",
+      "dimension_title": "Полнота",
+      "table": "clients",
+      "weight": 0.5,
+      "checked": 256,
+      "failed": 12,
+      "score": 0.953125,
+      "failed_keys": [
+        "C000043",
+        "C000044",
+        "C000045",
+        "C000046",
+        "C000047",
+        "C000048",
+        "C000049",
+        "C000050",
+        "C000051",
+        "C000052",
+        "C000053",
+        "C000054"
+      ],
+      "failed_rows": [
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55
+      ],
+      "examples": [
+        {
+          "key": "C000043",
+          "row": 44,
+          "detail": "Заполненность поля «электронная почта» клиента"
+        },
+        {
+          "key": "C000044",
+          "row": 45,
+          "detail": "Заполненность поля «электронная почта» клиента"
+        },
+        {
+          "key": "C000045",
+          "row": 46,
+          "detail": "Заполненность поля «электронная почта» клиента"
+        },
+        {
+          "key": "C000046",
+          "row": 47,
+          "detail": "Заполненность поля «электронная почта» клиента"
+        },
+        {
+          "key": "C000047",
+          "row": 48,
+          "detail": "Заполненность поля «электронная почта» клиента"
+        }
+      ]
+    },
+    {
+      "rule_id": "K-policies-period",
+      "title": "Дата окончания позже даты начала",
+      "dimension": "consistency",
+      "dimension_title": "Согласованность",
+      "table": "policies",
+      "weight": 1.5,
+      "checked": 343,
+      "failed": 12,
+      "score": 0.9650145772594753,
+      "failed_keys": [
+        "P000041",
+        "P000042",
+        "P000043",
+        "P000044",
+        "P000045",
+        "P000046",
+        "P000047",
+        "P000048",
+        "P000049",
+        "P000050",
+        "P000051",
+        "P000052"
+      ],
+      "failed_rows": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53
+      ],
+      "examples": [
+        {
+          "key": "P000041",
+          "row": 42,
+          "detail": "Дата окончания позже даты начала"
+        },
+        {
+          "key": "P000042",
+          "row": 43,
+          "detail": "Дата окончания позже даты начала"
+        },
+        {
+          "key": "P000043",
+          "row": 44,
+          "detail": "Дата окончания позже даты начала"
+        },
+        {
+          "key": "P000044",
+          "row": 45,
+          "detail": "Дата окончания позже даты начала"
+        },
+        {
+          "key": "P000045",
+          "row": 46,
+          "detail": "Дата окончания позже даты начала"
+        }
+      ]
+    },
+    {
+      "rule_id": "K-claims-policy",
+      "title": "Убыток ссылается на существующий договор",
+      "dimension": "consistency",
+      "dimension_title": "Согласованность",
+      "table": "claims",
+      "weight": 2.0,
+      "checked": 125,
+      "failed": 10,
+      "score": 0.92,
+      "failed_keys": [
+        "L000001",
+        "L000002",
+        "L000003",
+        "L000004",
+        "L000005",
+        "L000006",
+        "L000007",
+        "L000008",
+        "L000009",
+        "L000010"
+      ],
+      "failed_rows": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "examples": [
+        {
+          "key": "L000001",
+          "row": 2,
+          "detail": "Убыток ссылается на существующий договор"
+        },
+        {
+          "key": "L000002",
+          "row": 3,
+          "detail": "Убыток ссылается на существующий договор"
+        },
+        {
+          "key": "L000003",
+          "row": 4,
+          "detail": "Убыток ссылается на существующий договор"
+        },
+        {
+          "key": "L000004",
+          "row": 5,
+          "detail": "Убыток ссылается на существующий договор"
+        },
+        {
+          "key": "L000005",
+          "row": 6,
+          "detail": "Убыток ссылается на существующий договор"
+        }
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "rule_id": "K-payments-premium",
+      "title": "По действующему договору премия оплачена полностью",
+      "text": "Перед закрытием периода сверять сумму успешных платежей по назначению «премия» с начисленной премией действующего договора и возвращать расхождение владельцу биллинговой системы."
+    },
+    {
+      "rule_id": "K-claims-coverage",
+      "title": "Дата события входит в срок действия договора",
+      "text": "Не включать в витрину убытков события вне срока договора. Такие записи искажают убыточность и резерв заявленных убытков."
+    },
+    {
+      "rule_id": "K-claims-payout-cap",
+      "title": "Выплата не превышает заявленную сумму",
+      "text": "Выплату больше заявленной суммы передавать на разбор урегулирования: возможны ошибка знака, повторная выплата или неверная валюта."
+    },
+    {
+      "rule_id": "K-claims-policy",
+      "title": "Убыток ссылается на существующий договор",
+      "text": "Загрузку убытка без договора останавливать на входе в хранилище: строка не присоединяется ни к продукту, ни к клиенту."
+    },
+    {
+      "rule_id": "V-clients-inn",
+      "title": "Контрольное число ИНН",
+      "text": "ИНН с неверной контрольной цифрой не передавать во внешние сверки. Обязательность поля задана моделью витрины: по статье 7 115-ФЗ ИНН физического лица указывается при наличии."
+    },
+    {
+      "rule_id": "K-policies-client",
+      "title": "Договор ссылается на существующего клиента",
+      "text": "Договор без клиента исключать из витрины регуляторной отчётности до восстановления ссылки или заведения карточки страхователя."
+    },
+    {
+      "rule_id": "C-clients-phone",
+      "title": "Заполненность поля «телефон» клиента",
+      "text": "Пустой телефон не отвергает договор, но мешает урегулированию и идентификации. Поле следует требовать в операционной системе, а не восстанавливать в хранилище."
+    },
+    {
+      "rule_id": "C-clients-full_name",
+      "title": "Заполненность поля «ФИО» клиента",
+      "text": "Передать перечень ключей владельцу витрины и не использовать эти строки в показателях, для которых правило является условием."
+    }
+  ],
+  "profile": {
+    "clients": [
+      {
+        "column": "client_id",
+        "blank": 0,
+        "filled_share": 1.0
+      },
+      {
+        "column": "full_name",
+        "blank": 18,
+        "filled_share": 0.9296875
+      },
+      {
+        "column": "birth_date",
+        "blank": 0,
+        "filled_share": 1.0
+      },
+      {
+        "column": "gender",
+        "blank": 0,
+        "filled_share": 1.0
+      },
+      {
+        "column": "phone",
+        "blank": 24,
+        "filled_share": 0.90625
+      },
+      {
+        "column": "email",
+        "blank": 12,
+        "filled_share": 0.953125
+      },
+      {
+        "column": "passport",
+        "blank": 0,
+        "filled_share": 1.0
+      },
+      {
+        "column": "inn",
+        "blank": 0,
+        "filled_share": 1.0
+      },
+      {
+        "column": "snils",
+        "blank": 0,
+        "filled_share": 1.0
+      },
+      {
+        "column": "address",
+        "blank": 0,
+        "filled_share": 1.0
+      },
+      {
+        "column": "updated_at",
+        "blank": 0,
+        "filled_share": 1.0
+      }
+    ],
+    "policies": [
+      {
+        "column": "policy_id",
+        "blank": 0,
+        "filled_share": 1.0
+      },
+      {
+        "column": "policy_number",
+        "blank": 0,
+        "filled_share": 1.0
+      },
+      {
+        "column": "client_id",
+        "blank": 0,
+        "filled_share": 1.0
+      },
+      {
+        "column": "product",
+        "blank": 0,
+        "filled_share": 1.0
+      },
+      {
+        "column": "status",
+        "blank": 0,
+        "filled_share": 1.0
+      },
+      {
+        "column": "object_id",
+        "blank": 0,
+        "filled_share": 1.0
+      },
+      {
+        "column": "start_date",
+        "blank": 0,
+        "filled_share": 1.0
+      },
+      {
+        "column": "end_date",
+        "blank": 0,
+        "filled_share": 1.0
+      },
+      {
+        "column": "issue_date",
+        "blank": 0,
+        "filled_share": 1.0
+      },
+      {
+        "column": "premium",
+        "blank": 0,
+        "filled_share": 1.0
+      },
+      {
+        "column": "sum_insured",
+        "blank": 0,
+        "filled_share": 1.0
+      },
+      {
+        "column": "loaded_at",
+        "blank": 0,
+        "filled_share": 1.0
+      }
+    ],
+    "claims": [
+      {
+        "column": "claim_id",
+        "blank": 0,
+        "filled_share": 1.0
+      },
+      {
+        "column": "policy_id",
+        "blank": 0,
+        "filled_share": 1.0
+      },
+      {
+        "column": "incident_date",
+        "blank": 0,
+        "filled_share": 1.0
+      },
+      {
+        "column": "reported_date",
+        "blank": 0,
+        "filled_share": 1.0
+      },
+      {
+        "column": "claim_amount",
+        "blank": 0,
+        "filled_share": 1.0
+      },
+      {
+        "column": "payout_amount",
+        "blank": 51,
+        "filled_share": 0.5920000000000001
+      },
+      {
+        "column": "status",
+        "blank": 0,
+        "filled_share": 1.0
+      },
+      {
+        "column": "loaded_at",
+        "blank": 0,
+        "filled_share": 1.0
+      }
+    ],
+    "payments": [
+      {
+        "column": "payment_id",
+        "blank": 0,
+        "filled_share": 1.0
+      },
+      {
+        "column": "policy_id",
+        "blank": 0,
+        "filled_share": 1.0
+      },
+      {
+        "column": "payment_date",
+        "blank": 0,
+        "filled_share": 1.0
+      },
+      {
+        "column": "amount",
+        "blank": 0,
+        "filled_share": 1.0
+      },
+      {
+        "column": "status",
+        "blank": 0,
+        "filled_share": 1.0
+      },
+      {
+        "column": "purpose",
+        "blank": 0,
+        "filled_share": 1.0
+      },
+      {
+        "column": "loaded_at",
+        "blank": 0,
+        "filled_share": 1.0
+      }
+    ]
+  }
+}

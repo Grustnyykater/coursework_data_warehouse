@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Оценка качества витрин</h1>
+<div class="grid">
+  <div class="card">
+    <p class="index">{{ "%.2f"|format(report.scores.quality * 100) }}%</p>
+    <p>Индекс качества данных. {% if report.release_allowed %}Шлюз допуска открыт.{% else %}Шлюз допуска закрыт.{% endif %}</p>
+    <p class="muted">Индекс экологичности: {{ "%.2f"|format(report.index * 100) }}%. Прогноз после снятия избыточности: {{ "%.2f"|format(forecast * 100) }}%.</p>
+    <form method="post" action="{{ url_for('calculate') }}">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <button type="submit">Записать снимок в историю</button>
+    </form>
+  </div>
+  <div class="card">
+    <p>Объектов в активном контуре: {{ report.object_count }}</p>
+    <p>Пользователей: {{ users }}</p>
+    <p>Объём: {{ "%.2f"|format(report.total_bytes / 1048576) }} МБ</p>
+    <p>Лишние копии: {{ "%.2f"|format(report.extra_bytes / 1048576) }} МБ</p>
+    <p>Тёмные данные: {{ "%.2f"|format(report.dark_bytes / 1048576) }} МБ</p>
+  </div>
+  <div class="card">
+    <p>Стоимость этого набора: {{ "%.4f"|format(effect.total_cost) }} руб./год</p>
+    <p>Из них избыточные данные: {{ "%.4f"|format(effect.waste_cost) }} руб./год</p>
+    <p>Тот же профиль на 1 ТБ: {{ "%.0f"|format(effect.projection_cost) }} руб./год и {{ "%.1f"|format(effect.projection_kwh) }} кВт·ч/год на избыточную долю</p>
+    <p>Энергия набора: {{ "%.6f"|format(effect.total_kwh) }} кВт·ч/год</p>
+  </div>
+</div>
+<div class="card">
+  <h2>Составляющие</h2>
+  {% for name, title in (("quality", "Качество"), ("redundancy", "Избыточность"), ("freshness", "Актуальность"), ("volume", "Полезный объём")) %}
+    <p>{{ title }}: {{ "%.1f"|format(report.scores[name] * 100) }}%, вес {{ report.weights[name] }}</p>
+    <div class="bar"><span style="width: {{ report.scores[name] * 100 }}%"></span></div>
+  {% endfor %}
+</div>
+<div class="card">
+  <h2>Объём, возраст и сжатие</h2>
+  <p>По типам:
+    {% for name, size in report.by_type.items() %}{{ name }}: {{ "%.2f"|format(size / 1048576) }} МБ{% if not loop.last %}; {% endif %}{% endfor %}
+  </p>
+  <p>По владельцам:
+    {% for name, size in report.by_owner.items() %}{{ name }}: {{ "%.2f"|format(size / 1048576) }} МБ{% if not loop.last %}; {% endif %}{% endfor %}
+  </p>
+  <p>Средний возраст: {{ "%.1f"|format(report.mean_age_days) }} суток. Максимальный: {{ report.max_age_days }} суток.</p>
+  <p>Сжимаемость: снятие {{ "%.1f"|format(report.compression.saved_share * 100) }}% объёма открытого текста.</p>
+  <p>Сверх срока хранения по правилам категорий: {{ report.overdue_bytes }} байт. Версий одного имени: {{ report.version_groups|length }}.</p>
+</div>
+<div class="card">
+  <h2>Объём по категориям</h2>
+  {% for category, size in report.by_category.items() %}
+    <p>{{ category }}: {{ "%.2f"|format(size / 1048576) }} МБ</p>
+  {% endfor %}
+</div>
+<div class="card">
+  <h2>Динамика индекса</h2>
+  {% if history %}
+    {% for point in history %}
+      <p>{{ point.at }} — {{ "%.2f"|format(point.index * 100) }}%, объём {{ "%.2f"|format(point.total_bytes / 1048576) }} МБ</p>
+      <div class="bar"><span style="width: {{ point.index * 100 }}%"></span></div>
+    {% endfor %}
+  {% else %}
+    <p class="muted">Снимков ещё нет. Нажмите «Записать снимок в историю».</p>
+  {% endif %}
+</div>
+<div class="card">
+  <h2>Рекомендации</h2>
+  {% for item in advice %}
+    <p><b>{{ item.title }}.</b> {{ item.text }}</p>
+  {% endfor %}
+</div>
+{% endblock %}

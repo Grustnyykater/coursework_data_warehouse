@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Журнал</h1>
+<table>
+  <tr><th>Время</th><th>Пользователь</th><th>Действие</th><th>Подробность</th></tr>
+  {% for row in rows %}
+    <tr>
+      <td>{{ row.created_at }}</td>
+      <td>{{ row.username }}</td>
+      <td>{{ row.action }}</td>
+      <td>{{ row.detail }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="4">Записей нет.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

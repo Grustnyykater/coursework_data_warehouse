@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Регистрация владельца данных</h1>
+<div class="card">
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <p><label>Имя входа<input name="username" required></label></p>
+    <p><label>ФИО<input name="full_name" required></label></p>
+    <p><label>Пароль<input name="password" type="password" required></label></p>
+    <button type="submit">Создать учётную запись</button>
+  </form>
+  <p class="muted">Новая запись получает роль владельца данных. Смену роли выполняет только администратор.</p>
+</div>
+{% endblock %}

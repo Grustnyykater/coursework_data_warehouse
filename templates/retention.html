@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Жизненный цикл</h1>
+{% if current_user.role in ("steward", "admin") %}
+<div class="card">
+  <form class="inline" method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label>Категория<input name="category" required></label>
+    <label>Срок, сутки<input name="days" type="number" min="1" required></label>
+    <label>Действие
+      <select name="rule_action">
+        <option value="archive">архив</option>
+        <option value="delete">удаление после подтверждения</option>
+      </select>
+    </label>
+    <button type="submit">Сохранить правило</button>
+  </form>
+</div>
+{% endif %}
+<div class="card">
+  <h2>Правила</h2>
+  <table>
+    <tr><th>Категория</th><th>Сутки</th><th>Действие</th></tr>
+    {% for rule in rules %}
+      <tr><td>{{ rule.category }}</td><td>{{ rule.days }}</td><td>{{ rule.action }}</td></tr>
+    {% else %}
+      <tr><td colspan="3">Правил пока нет.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+<div class="card">
+  <h2>Запросы на архив</h2>
+  {% for item in pending_archive %}
+    <p>{{ item.name }}, владелец {{ item.owner }}
+      {% if current_user.role in ("steward", "admin") %}
+        <form class="inline" method="post" action="{{ url_for('archive', object_id=item.id) }}">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <button type="submit">Подтвердить архив</button>
+        </form>
+      {% endif %}
+    </p>
+  {% else %}
+    <p>Запросов на архив нет.</p>
+  {% endfor %}
+</div>
+<div class="card">
+  <h2>Тёмные данные</h2>
+  {% for item in dark %}
+    <p>{{ item.name }}, обращение {{ item.last_access }}, {{ item.size }} байт
+      {% if current_user.role in ("steward", "admin") %}
+        <form class="inline" method="post" action="{{ url_for('archive', object_id=item.id) }}">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <button type="submit">В архив</button>
+        </form>
+      {% endif %}
+    </p>
+  {% else %}
+    <p>Тёмных данных нет.</p>
+  {% endfor %}
+</div>
+<div class="card">
+  <h2>Полные дубликаты</h2>
+  {% for group in duplicates %}
+    <p>SHA-256 {{ group[0].sha256[:16] }}… — {% for item in group %}{{ item.name }}{% if not loop.last %}, {% endif %}{% endfor %}
+      {% if current_user.role in ("steward", "admin") %}
+        <form class="inline" method="post" action="{{ url_for('confirm_duplicate') }}">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <input type="hidden" name="sha256" value="{{ group[0].sha256 }}">
+          <button type="submit">Подтвердить</button>
+        </form>
+      {% endif %}
+    </p>
+  {% else %}
+    <p>Дубликатов нет.</p>
+  {% endfor %}
+</div>
+{% if current_user.role == "admin" %}
+<div class="card">
+  <h2>Запросы на удаление</h2>
+  {% for ticket in requests %}
+    <form method="post" action="{{ url_for('confirm_delete', request_id=ticket.id) }}">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <span>{{ ticket.object_name }}, запросил {{ ticket.requested_by }}</span>
+      <button type="submit">Подтвердить удаление</button>
+    </form>
+  {% else %}
+    <p>Ожидающих запросов нет.</p>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

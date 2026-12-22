@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Резервные копии</h1>
+<div class="card">
+  <form class="inline" method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <button name="kind" value="full" type="submit">Полная копия</button>
+    <button name="kind" value="incremental" type="submit">Инкрементальная копия</button>
+  </form>
+</div>
+<table>
+  <tr><th>Вид</th><th>Файл</th><th>Файлов</th><th>SHA-256</th><th>Сверка</th><th></th></tr>
+  {% for copy in copies %}
+  <tr>
+    <td>{{ copy.kind }}</td>
+    <td>{{ copy.filename }}</td>
+    <td>{{ copy.file_count }}</td>
+    <td>{{ copy.sha256[:16] }}…</td>
+    <td>{{ "сошлась" if copy.verified else "нет" }}</td>
+    <td>
+      <form method="post" action="{{ url_for('restore', backup_id=copy.id) }}">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <button type="submit">Восстановить</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6">Копий ещё нет.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

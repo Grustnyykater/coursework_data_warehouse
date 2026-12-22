@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Удельные показатели хранения</h1>
+<div class="card">
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <p><label>Рублей за гигабайт в год<input name="rub" value="{{ settings.rub }}"></label></p>
+    <p><label>Киловатт-часов за гигабайт в год<input name="kwh" value="{{ settings.kwh }}"></label></p>
+    <p><label>Тёмные данные, сутки без обращения<input name="dark_days" value="{{ settings.dark_days }}"></label></p>
+    <button type="submit">Сохранить</button>
+  </form>
+  <p class="muted">Числа задаёт администратор под тариф и площадку. Значения по умолчанию — учебный сценарий, а не тариф банка.</p>
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>{{ title or "Система оценки качества данных" }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <a href="{{ url_for('index') }}">Оценка качества данных</a>
+  <nav>
+    {% if current_user %}
+      <a href="{{ url_for('dashboard') }}">Дашборд</a>
+      <a href="{{ url_for('objects') }}">Каталог</a>
+      <a href="{{ url_for('retention') }}">Хранение</a>
+      {% if current_user.role == 'admin' %}
+        <a href="{{ url_for('backups') }}">Копии</a>
+        <a href="{{ url_for('users') }}">Пользователи</a>
+        <a href="{{ url_for('settings') }}">Показатели</a>
+      {% endif %}
+      {% if current_user.role in ('admin', 'auditor') %}
+        <a href="{{ url_for('audit') }}">Журнал</a>
+      {% endif %}
+      {% if current_user.role in ('admin', 'auditor', 'steward') %}
+        <a href="{{ url_for('report_text') }}">Отчёт</a>
+      {% endif %}
+      <a href="{{ url_for('about') }}">Об авторе</a>
+      <form class="inline" method="post" action="{{ url_for('logout') }}">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <button type="submit">Выход ({{ current_user.username }})</button>
+      </form>
+    {% else %}
+      <a href="{{ url_for('login') }}">Вход</a>
+      <a href="{{ url_for('register') }}">Регистрация</a>
+      <a href="{{ url_for('about') }}">Об авторе</a>
+    {% endif %}
+  </nav>
+</header>
+<main>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="flash {{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>
