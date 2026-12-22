@@ -27,6 +27,7 @@ python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt && 
 При следующем запуске достаточно выполнить `.venv/bin/python run.py`. Если команда `python3 --version` показывает версию ниже 3.10, установите Python 3.12 и замените `python3` в первой команде на `python3.12`.
 
 <a id="start"></a>
+
 ## Подробная настройка VS Code для Windows, macOS и Linux
 
 ### 1. Подготовить проект
